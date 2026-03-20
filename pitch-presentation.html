@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealRean Pitch Presentation</title>
+  <style>
+    :root {
+      --app-bg: #191614;
+      --slide-bg: #f5f1eb;
+      --panel: #fffdf9;
+      --panel-2: #f0ebe3;
+      --ink: #1f1b18;
+      --muted: #5e5852;
+      --line: #d8d0c6;
+      --line-strong: #b8aea1;
+      --accent: #7a4e2f;
+      --accent-2: #5d3921;
+      --success: #dde9d9;
+      --warning: #f0e5c7;
+      --danger: #ead7d4;
+      --shadow: 0 2px 8px rgba(15, 11, 8, 0.08);
+      --radius: 10px;
+      --radius-sm: 8px;
+      --stage-width: 1600;
+      --stage-height: 900;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--app-bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Helvetica Neue", "Nimbus Sans", sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      letter-spacing: -0.01em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--stage-width) * 1px);
+      height: calc(var(--stage-height) * 1px);
+      transform: translate(-50%, -50%) scale(var(--deck-scale, 1));
+      transform-origin: center center;
+    }
+
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 24px;
+      padding: 42px 48px 52px;
+      background: var(--slide-bg);
+      border: 1px solid #2b2622;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease, visibility 180ms ease;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .slide-header h1,
+    .slide-header h2 {
+      font-size: 2rem;
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    .slide-header p {
+      margin-top: 8px;
+      max-width: 760px;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .meta {
+      min-width: 160px;
+      text-align: right;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .slide-body {
+      display: grid;
+      gap: 24px;
+      min-height: 0;
+    }
+
+    .slide-body > * {
+      min-width: 0;
+    }
+
+    .two-col {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .cover-layout {
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .title-block {
+      display: grid;
+      align-content: space-between;
+      padding-right: 12px;
+    }
+
+    .title-block h1 {
+      font-size: 4rem;
+      line-height: 0.93;
+      font-weight: 600;
+      letter-spacing: -0.08em;
+      max-width: 7ch;
+    }
+
+    .title-block p {
+      max-width: 34rem;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--accent-2);
+    }
+
+    .summary-list,
+    .bullet-list,
+    .detail-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .summary-list li,
+    .bullet-list li,
+    .detail-list li {
+      padding-left: 18px;
+      position: relative;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .summary-list li::before,
+    .bullet-list li::before,
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel.pad {
+      padding: 18px 20px;
+    }
+
+    .panel.tight {
+      padding: 14px 16px;
+    }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .note {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--panel);
+    }
+
+    .note h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .note p {
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .icon-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .icon-grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .icon-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .icon-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .icon-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #f3ede5;
+      color: var(--accent-2);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .icon-card h3 {
+      margin: 12px 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .icon-card p {
+      font-size: 0.88rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .icon-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .icon-strip .icon-card {
+      padding: 14px;
+    }
+
+    .icon-strip .icon-card h3 {
+      font-size: 0.94rem;
+      margin: 10px 0 4px;
+    }
+
+    .icon-strip .icon-card p {
+      font-size: 0.82rem;
+    }
+
+    .app-window {
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      min-height: 0;
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 16px;
+      background: #eee8df;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .window-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-actions span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c9b9a7;
+      display: block;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .sidebar {
+      background: #2a241f;
+      color: #f2ece4;
+      border-right: 1px solid #3d342d;
+      padding: 20px 16px;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+    }
+
+    .sidebar .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: inherit;
+      background: transparent;
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .app-main {
+      display: grid;
+      grid-template-rows: 56px 1fr;
+      min-height: 0;
+      background: #fcfaf7;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: #faf6f0;
+    }
+
+    .search {
+      width: 420px;
+      max-width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      font-size: 0.94rem;
+    }
+
+    .user-label {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .screen {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .screen-title h3 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+    }
+
+    .screen-title p {
+      margin-top: 6px;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .content-main,
+    .content-side {
+      display: grid;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .intro-window .app-shell {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .intro-window .sidebar {
+      padding: 18px 14px;
+      gap: 14px;
+    }
+
+    .intro-window .sidebar .logo {
+      font-size: 1.6rem;
+    }
+
+    .intro-window .nav-item {
+      padding: 9px 10px;
+      font-size: 0.9rem;
+    }
+
+    .intro-window .toolbar {
+      padding: 0 16px;
+    }
+
+    .intro-window .search {
+      width: 100%;
+      max-width: 320px;
+      height: 34px;
+      font-size: 0.9rem;
+    }
+
+    .intro-window .user-label {
+      font-size: 0.86rem;
+    }
+
+    .intro-window .screen {
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .intro-window .screen-title h3 {
+      font-size: 1.25rem;
+    }
+
+    .intro-window .screen-title p {
+      font-size: 0.88rem;
+    }
+
+    .intro-window .content-grid {
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: 12px;
+    }
+
+    .intro-window .content-main,
+    .intro-window .content-side {
+      gap: 12px;
+    }
+
+    .intro-window .simple-card {
+      padding: 12px;
+    }
+
+    .intro-window .simple-card h4 {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .intro-window .simple-card p,
+    .intro-window .resource-list li,
+    .intro-window .activity-list li,
+    .intro-window .calendar-list li {
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .intro-window .resource-list li,
+    .intro-window .activity-list li,
+    .intro-window .calendar-list li {
+      padding: 9px 0;
+    }
+
+    .intro-window .table {
+      font-size: 0.8rem;
+    }
+
+    .intro-window .table th,
+    .intro-window .table td {
+      padding: 8px 6px;
+    }
+
+    .intro-window .status {
+      padding: 3px 6px;
+      font-size: 0.74rem;
+    }
+
+    .simple-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .simple-card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .simple-card p {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      border: 1px solid var(--line);
+      background: #f5f2ed;
+    }
+
+    .status.warning {
+      background: var(--warning);
+    }
+
+    .status.success {
+      background: var(--success);
+    }
+
+    .status.danger {
+      background: var(--danger);
+    }
+
+    .link {
+      color: var(--accent-2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .resource-list,
+    .activity-list,
+    .module-list,
+    .calendar-list {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .resource-list li,
+    .activity-list li,
+    .module-list li,
+    .calendar-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .resource-list li:last-child,
+    .activity-list li:last-child,
+    .module-list li:last-child,
+    .calendar-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .resource-list strong,
+    .activity-list strong,
+    .module-list strong,
+    .calendar-list strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.95rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .progress-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #ebe5dc;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #8d6646;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .value-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .value-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .module-window .app-shell {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .module-window .sidebar {
+      padding: 18px 14px;
+      gap: 14px;
+    }
+
+    .module-window .sidebar .logo {
+      font-size: 1.7rem;
+    }
+
+    .module-window .nav-item {
+      padding: 9px 10px;
+      font-size: 0.9rem;
+    }
+
+    .module-window .toolbar {
+      padding: 0 16px;
+    }
+
+    .module-window .search {
+      width: 100%;
+      max-width: 520px;
+      font-size: 0.88rem;
+    }
+
+    .module-window .user-label {
+      font-size: 0.82rem;
+    }
+
+    .module-window .screen {
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .module-window .screen-title h3 {
+      font-size: 1.25rem;
+    }
+
+    .module-window .screen-title p {
+      font-size: 0.84rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .module-window .module-grid {
+      gap: 12px;
+    }
+
+    .module-window .simple-card {
+      padding: 12px;
+    }
+
+    .module-window .simple-card h4 {
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .module-window .simple-card p,
+    .module-window .muted {
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .module-window .button {
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .roadmap-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .roadmap-row:last-child {
+      border-bottom: 0;
+    }
+
+    .roadmap-row strong {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .roadmap-row p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .close-layout {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .closing-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .closing-box h3 {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .closing-box p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .button {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.96rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .button:hover {
+      background: #f3eee6;
+      border-color: #9e9488;
+    }
+
+    .button.primary {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fffdf9;
+    }
+
+    .button.primary:hover {
+      background: #4f311d;
+      border-color: #4f311d;
+    }
+
+    .controls {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(245, 241, 235, 0.96);
+      border: 1px solid #3a332d;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .control-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #fffdf9;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .control-button:hover {
+      background: #f1ece4;
+    }
+
+    .dot-row {
+      display: flex;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid #8a8074;
+      border-radius: 3px;
+      background: #fffdf9;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .fade-item {
+      opacity: 0;
+    }
+
+    .slide.active .fade-item {
+      animation: fade-in 220ms ease forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .fade-item {
+        opacity: 1 !important;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        overflow: visible;
+        background: #fff;
+      }
+
+      .deck,
+      .viewport,
+      .stage,
+      .slides {
+        width: auto;
+        height: auto;
+        transform: none !important;
+      }
+
+      .slide {
+        position: relative;
+        opacity: 1;
+        visibility: visible;
+        page-break-after: always;
+        min-height: 100vh;
+      }
+
+      .controls {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="RealRean pitch presentation">
+    <div class="viewport">
+      <div class="stage" id="stage">
+        <div class="slides">
+          <section class="slide active" data-title="Overview">
+            <header class="slide-header fade-item" style="--delay: 0ms;">
+              <div>
+                <div class="brand">RealRean</div>
+              </div>
+              <div class="meta">Slide 1 of 6<br />Pitch presentation</div>
+            </header>
+            <div class="slide-body cover-layout">
+              <div class="title-block fade-item" style="--delay: 70ms;">
+                <div class="stack" style="gap: 18px;">
+                  <h1>One place for student life.</h1>
+                  <p>Courses, deadlines, grades, and support in one dashboard.</p>
+                </div>
+                <div class="icon-grid two">
+                  <div class="icon-card">
+                    <div class="icon-mark">▣</div>
+                    <h3>Courses</h3>
+                    <p>Module view</p>
+                  </div>
+                  <div class="icon-card">
+                    <div class="icon-mark">◷</div>
+                    <h3>Deadlines</h3>
+                    <p>Next actions</p>
+                  </div>
+                  <div class="icon-card">
+                    <div class="icon-mark">✦</div>
+                    <h3>Updates</h3>
+                    <p>Lecturer feed</p>
+                  </div>
+                  <div class="icon-card">
+                    <div class="icon-mark">⊕</div>
+                    <h3>Support</h3>
+                    <p>Help links</p>
+                  </div>
+                </div>
+              </div>
+              <div class="app-window intro-window fade-item" style="--delay: 140ms;">
+                <div class="app-topbar">
+                  <div class="window-actions"><span></span><span></span><span></span></div>
+                  <div>Dashboard preview</div>
+                </div>
+                <div class="app-shell">
+                  <aside class="sidebar">
+                    <div class="logo">RealRean.</div>
+                    <nav class="nav-list">
+                      <div class="nav-item active">My Dashboard</div>
+                      <div class="nav-item">Course Materials</div>
+                      <div class="nav-item">Assignments</div>
+                      <div class="nav-item">Assessments & Exams</div>
+                      <div class="nav-item">Grades</div>
+                      <div class="nav-item">Announcements</div>
+                    </nav>
+                  </aside>
+                  <div class="app-main">
+                    <div class="toolbar">
+                      <div class="search">Search</div>
+                      <div class="user-label">P. Jay · Year 1 · CS</div>
+                    </div>
+                    <div class="screen">
+                      <div class="screen-title">
+                        <h3>P's Essential Course Feed</h3>
+                        <p>Deadlines, materials, and updates.</p>
+                      </div>
+                      <div class="content-grid">
+                        <div class="content-main">
+                          <div class="simple-card">
+                            <h4>Upcoming Due Dates</h4>
+                            <table class="table">
+                              <thead>
+                                <tr>
+                                  <th>Module</th>
+                                  <th>Assignment</th>
+                                  <th>Due</th>
+                                  <th>Status</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>Computing Fundamentals</td>
+                                  <td>Project</td>
+                                  <td>07/12/26</td>
+                                  <td><span class="status danger">Unopened</span></td>
+                                </tr>
+                                <tr>
+                                  <td>Computing Fundamentals</td>
+                                  <td>Assessment / Exam</td>
+                                  <td>07/12/26</td>
+                                  <td><span class="status warning">In progress</span></td>
+                                </tr>
+                                <tr>
+                                  <td>Entrepreneurship Workshop</td>
+                                  <td>Assignment</td>
+                                  <td>09/12/26</td>
+                                  <td><span class="status success">Submitted</span></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="simple-card">
+                            <h4>Recent Activity</h4>
+                            <ul class="activity-list">
+                              <li><strong>Dr. Sameer Jha</strong><span class="muted">Module grades updated for Block 2 Project.</span></li>
+                              <li><strong>Prof. Ashman Wan</strong><span class="muted">Pitch lecture slides added to course materials.</span></li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="content-side">
+                          <div class="simple-card">
+                            <h4>Shortcuts</h4>
+                            <ul class="resource-list">
+                              <li>Library Catalogue</li>
+                              <li>IT Support</li>
+                              <li>Provide Feedback</li>
+                            </ul>
+                          </div>
+                          <div class="simple-card">
+                            <h4>Calendar</h4>
+                            <ul class="calendar-list">
+                              <li><strong>June 8</strong><span class="muted">Assessment reminder</span></li>
+                              <li><strong>June 20</strong><span class="muted">Final exam</span></li>
+                              <li><strong>June 29</strong><span class="muted">Project checkpoint</span></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" data-title="Problem">
+            <header class="slide-header fade-item" style="--delay: 0ms;">
+              <div>
+                <h2>The problem RealRean addresses</h2>
+                <p>Students switch pages just to figure out what matters next.</p>
+              </div>
+              <div class="meta">Slide 2 of 6<br />Problem</div>
+            </header>
+            <div class="slide-body two-col">
+              <div class="panel pad fade-item" style="--delay: 70ms;">
+                <h3 style="margin-bottom: 10px;">What goes wrong</h3>
+                <p class="muted">Too many pages. Too little focus.</p>
+              </div>
+              <div class="icon-grid two fade-item" style="--delay: 140ms;">
+                <div class="icon-card">
+                  <div class="icon-mark">≡</div>
+                  <h3>Scattered</h3>
+                  <p>Info lives in separate pages.</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">!</div>
+                  <h3>Missed deadlines</h3>
+                  <p>Priority is easy to lose.</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">○</div>
+                  <h3>Low progress visibility</h3>
+                  <p>Students cannot read status fast.</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">?</div>
+                  <h3>Support buried</h3>
+                  <p>Help is there, but hidden.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" data-title="Dashboard">
+            <header class="slide-header fade-item" style="--delay: 0ms;">
+              <div>
+                <h2>The unified dashboard</h2>
+                <p>The home screen shows what to do, what changed, and where to go.</p>
+              </div>
+              <div class="meta">Slide 3 of 6<br />Product overview</div>
+            </header>
+            <div class="slide-body stack">
+              <div class="app-window fade-item" style="--delay: 70ms;">
+                <div class="app-topbar">
+                  <div class="window-actions"><span></span><span></span><span></span></div>
+                  <div>Dashboard</div>
+                </div>
+                <div class="app-shell">
+                  <aside class="sidebar">
+                    <div class="logo">RealRean.</div>
+                    <nav class="nav-list">
+                      <div class="nav-item active">My Dashboard</div>
+                      <div class="nav-item">Course Materials</div>
+                      <div class="nav-item">Assignments</div>
+                      <div class="nav-item">Assessments & Exams</div>
+                      <div class="nav-item">Grades</div>
+                      <div class="nav-item">Announcements</div>
+                      <div class="nav-item">Settings</div>
+                    </nav>
+                  </aside>
+                  <div class="app-main">
+                    <div class="toolbar">
+                      <div class="search">Search</div>
+                      <div class="user-label">P. Jay · Year 1 · CS</div>
+                    </div>
+                    <div class="screen">
+                      <div class="screen-title">
+                        <h3>P's Essential Course Feed</h3>
+                        <p>One home screen for key actions.</p>
+                      </div>
+                      <div class="content-grid">
+                        <div class="content-main">
+                          <div class="simple-card">
+                            <h4>Upcoming Due Dates</h4>
+                            <table class="table">
+                              <thead>
+                                <tr>
+                                  <th>Module</th>
+                                  <th>Assignment</th>
+                                  <th>Due Date</th>
+                                  <th>Status</th>
+                                  <th>Action</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td><span class="link">Computing Fundamentals</span></td>
+                                  <td>Project</td>
+                                  <td>07/12/26</td>
+                                  <td><span class="status danger">Unopened</span></td>
+                                  <td><span class="link">View / Submit</span></td>
+                                </tr>
+                                <tr>
+                                  <td>Computing Fundamentals</td>
+                                  <td>Assessment / Exam</td>
+                                  <td>07/12/26</td>
+                                  <td><span class="status warning">In progress</span></td>
+                                  <td><span class="link">View / Submit</span></td>
+                                </tr>
+                                <tr>
+                                  <td>Entrepreneurship Workshop</td>
+                                  <td>Assignment</td>
+                                  <td>09/12/26</td>
+                                  <td><span class="status success">Submitted</span></td>
+                                  <td><span class="link">View / Submit</span></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="simple-card">
+                            <h4>Recently Accessed Materials</h4>
+                            <ul class="resource-list">
+                              <li><strong>Computing Fundamentals</strong><span class="muted">Lab Sheet 04</span></li>
+                              <li><strong>Python 3 Docs</strong><span class="muted">Functions API</span></li>
+                              <li><strong>Algorithms</strong><span class="muted">Lecture Slides</span></li>
+                            </ul>
+                          </div>
+                          <div class="simple-card">
+                            <h4>Recent Activity & Announcements</h4>
+                            <ul class="activity-list">
+                              <li><strong>Dr. Sameer Jha</strong><span class="muted">Exam grades updated for Block 2 Project.</span></li>
+                              <li><strong>Prof. Ashman Wan</strong><span class="muted">Entrepreneurship pitch lecture slides are available in course materials.</span></li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="content-side">
+                          <div class="simple-card">
+                            <h4>Key Resource Shortcuts</h4>
+                            <ul class="resource-list">
+                              <li>Library Catalogue</li>
+                              <li>IT Support</li>
+                              <li>Provide Feedback</li>
+                            </ul>
+                          </div>
+                          <div class="simple-card">
+                            <h4>June 2026</h4>
+                            <ul class="calendar-list">
+                              <li><strong>08 June</strong><span class="muted">Current date focus</span></li>
+                              <li><strong>20 June</strong><span class="muted">Final exam</span></li>
+                              <li><strong>30 June</strong><span class="muted">End of month checkpoint</span></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="icon-strip fade-item" style="--delay: 140ms;">
+                <div class="icon-card">
+                  <div class="icon-mark">◷</div>
+                  <h3>Due now</h3>
+                  <p>Priority work</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">▤</div>
+                  <h3>Recent files</h3>
+                  <p>Fast return</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">✦</div>
+                  <h3>Live updates</h3>
+                  <p>Activity feed</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">⊕</div>
+                  <h3>Support</h3>
+                  <p>Key shortcuts</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" data-title="Module View">
+            <header class="slide-header fade-item" style="--delay: 0ms;">
+              <div>
+                <h2>The module screen</h2>
+                <p>Inside a module, the same logic stays in place.</p>
+              </div>
+              <div class="meta">Slide 4 of 6<br />Module experience</div>
+            </header>
+            <div class="slide-body comparison-grid">
+              <div class="app-window module-window fade-item" style="--delay: 70ms;">
+                <div class="app-topbar">
+                  <div class="window-actions"><span></span><span></span><span></span></div>
+                  <div>Module home</div>
+                </div>
+                <div class="app-shell">
+                  <aside class="sidebar">
+                    <div class="logo">RealRean.</div>
+                    <nav class="nav-list">
+                      <div class="nav-item">My Dashboard</div>
+                      <div class="nav-item active">Course Materials</div>
+                      <div class="nav-item">Assignments</div>
+                      <div class="nav-item">Assessments & Exams</div>
+                      <div class="nav-item">Grades</div>
+                      <div class="nav-item">Announcements</div>
+                    </nav>
+                  </aside>
+                  <div class="app-main">
+                    <div class="toolbar">
+                      <div class="search">Introduction to Computing and Applied Mathematics</div>
+                      <div class="user-label">TCOM0302C_2024_501</div>
+                    </div>
+                    <div class="screen">
+                      <div class="screen-title">
+                        <h3>Introduction to Computing and Applied Mathematics</h3>
+                        <p>Module Home · Content · Assignments · Exams</p>
+                      </div>
+                      <div class="module-grid">
+                        <div class="simple-card">
+                          <h4>Welcome</h4>
+                          <div class="progress-row">
+                            <div class="muted">2 / 4 topics completed</div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                          </div>
+                        </div>
+                        <div class="simple-card">
+                          <h4>Module Information</h4>
+                          <div class="progress-row">
+                            <div class="muted">1 / 2 topics completed</div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                          </div>
+                        </div>
+                        <div class="simple-card">
+                          <h4>Learning Materials</h4>
+                          <div class="progress-row">
+                            <div class="muted">33 / 35 topics completed</div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 94%;"></div></div>
+                          </div>
+                        </div>
+                        <div class="simple-card">
+                          <h4>Assessments & Exams</h4>
+                          <p>Upcoming final exam scheduled for June 20th, 2026.</p>
+                          <div class="button-row" style="margin-top: 10px;">
+                            <button class="button primary" type="button">View schedule</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="icon-grid two fade-item" style="--delay: 140ms;">
+                <div class="icon-card">
+                  <div class="icon-mark">○</div>
+                  <h3>Progress</h3>
+                  <p>Topic completion stays visible.</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">▣</div>
+                  <h3>Content</h3>
+                  <p>Materials are grouped clearly.</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">◷</div>
+                  <h3>Assessments</h3>
+                  <p>Dates stay close to the module.</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">⇄</div>
+                  <h3>Consistency</h3>
+                  <p>Same layout as the dashboard.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" data-title="Value">
+            <header class="slide-header fade-item" style="--delay: 0ms;">
+              <div>
+                <h2>Value and rollout</h2>
+                <p>Useful now, scalable later.</p>
+              </div>
+              <div class="meta">Slide 5 of 6<br />Value proposition</div>
+            </header>
+            <div class="slide-body stack">
+              <div class="value-grid fade-item" style="--delay: 70ms;">
+                <div class="value-card">
+                  <div class="icon-mark">◷</div>
+                  <h3 style="margin-top: 12px;">Students</h3>
+                  <p>Less searching. Better focus.</p>
+                </div>
+                <div class="value-card">
+                  <div class="icon-mark">✦</div>
+                  <h3 style="margin-top: 12px;">Faculty</h3>
+                  <p>Updates reach students faster.</p>
+                </div>
+                <div class="value-card">
+                  <div class="icon-mark">↗</div>
+                  <h3 style="margin-top: 12px;">Institution</h3>
+                  <p>Cleaner digital experience.</p>
+                </div>
+              </div>
+              <div class="icon-grid three fade-item" style="--delay: 140ms;">
+                <div class="icon-card">
+                  <div class="icon-mark">1</div>
+                  <h3>Core launch</h3>
+                  <p>Dashboard + modules</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">2</div>
+                  <h3>Personalize</h3>
+                  <p>Reminders + priority</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">3</div>
+                  <h3>Expand</h3>
+                  <p>Analytics + insights</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" data-title="Closing">
+            <header class="slide-header fade-item" style="--delay: 0ms;">
+              <div>
+                <h2>Closing message</h2>
+                <p>RealRean makes the student experience easier to navigate.</p>
+              </div>
+              <div class="meta">Slide 6 of 6<br />Closing</div>
+            </header>
+            <div class="slide-body close-layout">
+              <div class="stack fade-item" style="--delay: 70ms;">
+                <div class="panel pad">
+                  <h3 style="margin-bottom: 10px;">Final line</h3>
+                  <p class="muted">One platform for courses, deadlines, updates, and support.</p>
+                </div>
+                <div class="button-row">
+                  <button class="button primary" type="button" data-jump="0">Restart</button>
+                  <button class="button" type="button" id="fullscreenButton">Fullscreen</button>
+                  <button class="button" type="button" onclick="window.print()">Print / PDF</button>
+                </div>
+              </div>
+              <div class="icon-grid three fade-item" style="--delay: 140ms;">
+                <div class="icon-card">
+                  <div class="icon-mark">▣</div>
+                  <h3>Clear</h3>
+                  <p>One structure</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">◷</div>
+                  <h3>Actionable</h3>
+                  <p>What matters now</p>
+                </div>
+                <div class="icon-card">
+                  <div class="icon-mark">↗</div>
+                  <h3>Scalable</h3>
+                  <p>Ready to grow</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Slide controls">
+      <button class="control-button" id="prevButton" type="button" aria-label="Previous slide">&#8592;</button>
+      <div class="dot-row" id="dots"></div>
+      <button class="control-button" id="nextButton" type="button" aria-label="Next slide">&#8594;</button>
+    </div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const stage = document.getElementById("stage");
+    const dotsContainer = document.getElementById("dots");
+    const prevButton = document.getElementById("prevButton");
+    const nextButton = document.getElementById("nextButton");
+    const fullscreenButton = document.getElementById("fullscreenButton");
+    let currentSlide = 0;
+
+    function setDeckScale() {
+      const horizontalPadding = 40;
+      const verticalPadding = 84;
+      const scaleX = (window.innerWidth - horizontalPadding) / 1600;
+      const scaleY = (window.innerHeight - verticalPadding) / 900;
+      const scale = Math.min(scaleX, scaleY, 1);
+      stage.style.setProperty("--deck-scale", Math.max(scale, 0.4));
+    }
+
+    function resetFadeItems(slide) {
+      slide.querySelectorAll(".fade-item").forEach((item) => {
+        item.style.animation = "none";
+        void item.offsetWidth;
+        item.style.animation = "";
+      });
+    }
+
+    function renderDots() {
+      slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (index === currentSlide ? " active" : "");
+        dot.setAttribute("aria-label", `Go to slide ${index + 1}: ${slide.dataset.title}`);
+        dot.addEventListener("click", () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function updateDots() {
+      const dots = dotsContainer.querySelectorAll(".dot");
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentSlide);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === currentSlide);
+        if (slideIndex === currentSlide) {
+          resetFadeItems(slide);
+        }
+      });
+      updateDots();
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    prevButton.addEventListener("click", prevSlide);
+    nextButton.addEventListener("click", nextSlide);
+
+    document.addEventListener("keydown", (event) => {
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        nextSlide();
+      }
+      if (["ArrowLeft", "PageUp"].includes(event.key)) {
+        event.preventDefault();
+        prevSlide();
+      }
+      if (event.key.toLowerCase() === "f") {
+        document.documentElement.requestFullscreen?.();
+      }
+    });
+
+    document.querySelectorAll("[data-jump]").forEach((button) => {
+      button.addEventListener("click", () => {
+        goToSlide(Number(button.dataset.jump));
+      });
+    });
+
+    if (fullscreenButton) {
+      fullscreenButton.addEventListener("click", async () => {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen?.();
+        } else {
+          await document.exitFullscreen?.();
+        }
+      });
+    }
+
+    window.addEventListener("resize", setDeckScale);
+    document.addEventListener("fullscreenchange", setDeckScale);
+
+    setDeckScale();
+    renderDots();
+    goToSlide(0);
+  </script>
+</body>
+</html>
