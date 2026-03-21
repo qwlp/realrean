@@ -706,6 +706,273 @@
       background: #8d6646;
     }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .hero-card {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7f1e8 100%);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .hero-card h4,
+    .metric-card h4,
+    .timeline-card h4,
+    .course-card h4 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .hero-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      background: #f4ede4;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .hero-line strong,
+    .timeline-item strong,
+    .sync-item strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .hero-line span,
+    .timeline-item span,
+    .metric-card p,
+    .course-card p,
+    .sync-item span,
+    .crumbs,
+    .toggle-copy,
+    .micro-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fbf7f1;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .metric-stack,
+    .timeline-stack,
+    .course-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric-card,
+    .timeline-card,
+    .course-card {
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .metric-value {
+      font-size: 2rem;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+
+    .timeline-list,
+    .sync-list {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .timeline-item,
+    .sync-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child,
+    .sync-item:last-child {
+      border-bottom: 0;
+    }
+
+    .time-pill,
+    .sync-badge {
+      flex: 0 0 auto;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #f5f2ed;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #f7f2ea;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      background: #d9cdbf;
+      border: 1px solid #c4b7a8;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 26px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 1px solid #bfae9a;
+    }
+
+    .crumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .crumbs strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .course-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .course-hero {
+      display: grid;
+      gap: 14px;
+    }
+
+    .latest-material {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f6efe7 100%);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .material-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+    }
+
+    .offline-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid #bfd0bb;
+      background: #ecf4ea;
+      font-size: 0.78rem;
+      color: #43623a;
+    }
+
+    .result-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .result-list li {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .result-list strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.94rem;
+    }
+
+    .sync-badge.ready {
+      background: #ecf4ea;
+      color: #43623a;
+      border-color: #bfd0bb;
+    }
+
+    .sync-badge.pending {
+      background: #f4ead4;
+      color: #7a5c1c;
+      border-color: #dbc89f;
+    }
+
     .comparison-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
@@ -1192,8 +1459,8 @@
           <section class="slide" data-title="Dashboard">
             <header class="slide-header fade-item" style="--delay: 0ms;">
               <div>
-                <h2>The unified dashboard</h2>
-                <p>The home screen shows what to do, what changed, and where to go.</p>
+                <h2>The main landing page: command center</h2>
+                <p>The dashboard centers on productivity, not clutter, by surfacing the next action, one deadline feed, and fast access for low-data use.</p>
               </div>
               <div class="meta">Slide 3 of 6<br />Product overview</div>
             </header>
@@ -1223,79 +1490,90 @@
                     </div>
                     <div class="screen">
                       <div class="screen-title">
-                        <h3>P's Essential Course Feed</h3>
-                        <p>One home screen for key actions.</p>
+                        <h3>P's Command Center</h3>
+                        <p>One home screen for the next task, all deadlines, and lighter access on slow connections.</p>
                       </div>
-                      <div class="content-grid">
+                      <div class="hero-grid">
                         <div class="content-main">
-                          <div class="simple-card">
-                            <h4>Upcoming Due Dates</h4>
-                            <table class="table">
-                              <thead>
-                                <tr>
-                                  <th>Module</th>
-                                  <th>Assignment</th>
-                                  <th>Due Date</th>
-                                  <th>Status</th>
-                                  <th>Action</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr>
-                                  <td><span class="link">Computing Fundamentals</span></td>
-                                  <td>Project</td>
-                                  <td>07/12/26</td>
-                                  <td><span class="status danger">Unopened</span></td>
-                                  <td><span class="link">View / Submit</span></td>
-                                </tr>
-                                <tr>
-                                  <td>Computing Fundamentals</td>
-                                  <td>Assessment / Exam</td>
-                                  <td>07/12/26</td>
-                                  <td><span class="status warning">In progress</span></td>
-                                  <td><span class="link">View / Submit</span></td>
-                                </tr>
-                                <tr>
-                                  <td>Entrepreneurship Workshop</td>
-                                  <td>Assignment</td>
-                                  <td>09/12/26</td>
-                                  <td><span class="status success">Submitted</span></td>
-                                  <td><span class="link">View / Submit</span></td>
-                                </tr>
-                              </tbody>
-                            </table>
+                          <div class="hero-card">
+                            <div class="eyebrow">Next-Up Quick Action</div>
+                            <div class="hero-line">
+                              <div>
+                                <strong>Algorithms lecture starts in 12 minutes</strong>
+                                <span>Room B204 · Week 7 live coding · Recursion patterns</span>
+                              </div>
+                              <button class="button primary" type="button">One-Click Join</button>
+                            </div>
+                            <div class="chip-row">
+                              <div class="chip">Next deadline: Scala lab at 16:00</div>
+                              <div class="chip">2 items due today</div>
+                              <div class="chip">No extra clicks through module folders</div>
+                            </div>
                           </div>
-                          <div class="simple-card">
-                            <h4>Recently Accessed Materials</h4>
-                            <ul class="resource-list">
-                              <li><strong>Computing Fundamentals</strong><span class="muted">Lab Sheet 04</span></li>
-                              <li><strong>Python 3 Docs</strong><span class="muted">Functions API</span></li>
-                              <li><strong>Algorithms</strong><span class="muted">Lecture Slides</span></li>
-                            </ul>
-                          </div>
-                          <div class="simple-card">
-                            <h4>Recent Activity & Announcements</h4>
-                            <ul class="activity-list">
-                              <li><strong>Dr. Sameer Jha</strong><span class="muted">Exam grades updated for Block 2 Project.</span></li>
-                              <li><strong>Prof. Ashman Wan</strong><span class="muted">Entrepreneurship pitch lecture slides are available in course materials.</span></li>
+                          <div class="timeline-card">
+                            <h4>Unified Deadline Feed</h4>
+                            <ul class="timeline-list">
+                              <li class="timeline-item">
+                                <div>
+                                  <strong>Scala recursion worksheet</strong>
+                                  <span>Functional Programming · Submit via code runner</span>
+                                </div>
+                                <div class="time-pill">Today · 16:00</div>
+                              </li>
+                              <li class="timeline-item">
+                                <div>
+                                  <strong>UX prototype critique</strong>
+                                  <span>Design Studio · Bring Figma board and notes</span>
+                                </div>
+                                <div class="time-pill">Mon · 10:30</div>
+                              </li>
+                              <li class="timeline-item">
+                                <div>
+                                  <strong>Database checkpoint</strong>
+                                  <span>Data Systems · Query optimization quiz</span>
+                                </div>
+                                <div class="time-pill">Wed · 09:00</div>
+                              </li>
+                              <li class="timeline-item">
+                                <div>
+                                  <strong>Entrepreneurship pitch deck</strong>
+                                  <span>Workshop · Group submission v2</span>
+                                </div>
+                                <div class="time-pill">Fri · 13:00</div>
+                              </li>
                             </ul>
                           </div>
                         </div>
-                        <div class="content-side">
-                          <div class="simple-card">
-                            <h4>Key Resource Shortcuts</h4>
-                            <ul class="resource-list">
-                              <li>Library Catalogue</li>
-                              <li>IT Support</li>
-                              <li>Provide Feedback</li>
-                            </ul>
+                        <div class="metric-stack">
+                          <div class="metric-card">
+                            <h4>Weekly Progress</h4>
+                            <div class="metric-value">78%</div>
+                            <p>5 of 6 priority tasks completed this week.</p>
+                            <div class="progress-row" style="margin-top: 10px;">
+                              <div class="progress-track"><div class="progress-fill" style="width: 78%;"></div></div>
+                            </div>
                           </div>
-                          <div class="simple-card">
-                            <h4>June 2026</h4>
-                            <ul class="calendar-list">
-                              <li><strong>08 June</strong><span class="muted">Current date focus</span></li>
-                              <li><strong>20 June</strong><span class="muted">Final exam</span></li>
-                              <li><strong>30 June</strong><span class="muted">End of month checkpoint</span></li>
+                          <div class="metric-card">
+                            <h4>Time Saved</h4>
+                            <div class="metric-value">2.4h</div>
+                            <p>Fewer folder hops and repeated page loads across all subjects.</p>
+                          </div>
+                          <div class="metric-card">
+                            <h4>Lite Mode</h4>
+                            <div class="toggle-row">
+                              <div class="toggle-copy">
+                                <strong style="display:block; color: var(--ink); font-size: 0.92rem;">Low-Data Mode</strong>
+                                Reduced imagery, compact feed, faster loading on limited plans.
+                              </div>
+                              <div class="toggle" aria-hidden="true"></div>
+                            </div>
+                          </div>
+                          <div class="metric-card">
+                            <h4>Quick Resource Access</h4>
+                            <ul class="resource-list">
+                              <li>Library catalogue</li>
+                              <li>IT support</li>
+                              <li>Lecture recordings</li>
                             </ul>
                           </div>
                         </div>
@@ -1307,23 +1585,23 @@
               <div class="icon-strip fade-item" style="--delay: 140ms;">
                 <div class="icon-card">
                   <div class="icon-mark">◷</div>
-                  <h3>Due now</h3>
-                  <p>Priority work</p>
+                  <h3>Next-Up</h3>
+                  <p>Immediate action</p>
                 </div>
                 <div class="icon-card">
-                  <div class="icon-mark">▤</div>
-                  <h3>Recent files</h3>
-                  <p>Fast return</p>
+                  <div class="icon-mark">↗</div>
+                  <h3>Progress data</h3>
+                  <p>Efficiency over admin</p>
                 </div>
                 <div class="icon-card">
-                  <div class="icon-mark">✦</div>
-                  <h3>Live updates</h3>
-                  <p>Activity feed</p>
+                  <div class="icon-mark">≣</div>
+                  <h3>One feed</h3>
+                  <p>All deadlines together</p>
                 </div>
                 <div class="icon-card">
-                  <div class="icon-mark">⊕</div>
-                  <h3>Support</h3>
-                  <p>Key shortcuts</p>
+                  <div class="icon-mark">◐</div>
+                  <h3>Lite mode</h3>
+                  <p>Accessible on low data</p>
                 </div>
               </div>
             </div>
@@ -1332,8 +1610,8 @@
           <section class="slide" data-title="Module View">
             <header class="slide-header fade-item" style="--delay: 0ms;">
               <div>
-                <h2>The module screen</h2>
-                <p>Inside a module, the same logic stays in place.</p>
+                <h2>The specific course page: deep work space</h2>
+                <p>The course screen reduces cognitive overload with search-first access, pinned latest material, clear breadcrumbs, and offline status.</p>
               </div>
               <div class="meta">Slide 4 of 6<br />Module experience</div>
             </header>
@@ -1357,41 +1635,73 @@
                   </aside>
                   <div class="app-main">
                     <div class="toolbar">
-                      <div class="search">Introduction to Computing and Applied Mathematics</div>
+                      <div class="search">Search this course: "Scala recursion"</div>
                       <div class="user-label">TCOM0302C_2024_501</div>
                     </div>
                     <div class="screen">
                       <div class="screen-title">
-                        <h3>Introduction to Computing and Applied Mathematics</h3>
-                        <p>Module Home · Content · Assignments · Exams</p>
+                        <h3>Functional Programming with Scala</h3>
+                        <p class="crumbs"><strong>Dashboard</strong> / School of Computing / Functional Programming / Week 7 / Recursion Lab</p>
                       </div>
-                      <div class="module-grid">
-                        <div class="simple-card">
-                          <h4>Welcome</h4>
-                          <div class="progress-row">
-                            <div class="muted">2 / 4 topics completed</div>
-                            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                      <div class="course-layout">
+                        <div class="course-hero">
+                          <div class="latest-material">
+                            <div class="eyebrow">Pinned Latest Material</div>
+                            <div class="material-row">
+                              <div>
+                                <strong style="display:block; font-size: 0.96rem;">Week 7 Lab: Recursive Thinking in Scala</strong>
+                                <span class="muted" style="font-size: 0.86rem;">Today's PDF, demo recording, and starter repo stay fixed at the top.</span>
+                              </div>
+                              <div class="offline-mark">Synced offline</div>
+                            </div>
+                            <div class="button-row" style="margin-top: 0;">
+                              <button class="button primary" type="button">Open Lab Pack</button>
+                              <button class="button" type="button">Watch 12 min recap</button>
+                            </div>
+                          </div>
+                          <div class="course-card">
+                            <h4>Search-First Results</h4>
+                            <ul class="result-list">
+                              <li><strong>Recursion cheatsheet PDF</strong>Pages 3 to 5 explain tail recursion with Scala examples.</li>
+                              <li><strong>Week 7 recording</strong>Jump to 08:42 for the live walkthrough of list reversal.</li>
+                              <li><strong>Lab starter repository</strong>Preloaded exercises for `map`, `foldLeft`, and tree traversal.</li>
+                            </ul>
                           </div>
                         </div>
-                        <div class="simple-card">
-                          <h4>Module Information</h4>
-                          <div class="progress-row">
-                            <div class="muted">1 / 2 topics completed</div>
-                            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                        <div class="course-stack">
+                          <div class="course-card">
+                            <h4>Course Flow</h4>
+                            <p>Breadcrumbs keep the student anchored inside the exact week, topic, and activity.</p>
                           </div>
-                        </div>
-                        <div class="simple-card">
-                          <h4>Learning Materials</h4>
-                          <div class="progress-row">
-                            <div class="muted">33 / 35 topics completed</div>
-                            <div class="progress-track"><div class="progress-fill" style="width: 94%;"></div></div>
+                          <div class="course-card">
+                            <h4>Offline Access Indicators</h4>
+                            <ul class="sync-list">
+                              <li class="sync-item">
+                                <div>
+                                  <strong>Lecture PDF</strong>
+                                  <span>Available on device for commuting or home study.</span>
+                                </div>
+                                <div class="sync-badge ready">Ready</div>
+                              </li>
+                              <li class="sync-item">
+                                <div>
+                                  <strong>Week 7 video</strong>
+                                  <span>Cached in low-resolution for data-sensitive playback.</span>
+                                </div>
+                                <div class="sync-badge ready">Ready</div>
+                              </li>
+                              <li class="sync-item">
+                                <div>
+                                  <strong>Lab dataset</strong>
+                                  <span>Sync queued for later when Wi-Fi is available.</span>
+                                </div>
+                                <div class="sync-badge pending">Queued</div>
+                              </li>
+                            </ul>
                           </div>
-                        </div>
-                        <div class="simple-card">
-                          <h4>Assessments & Exams</h4>
-                          <p>Upcoming final exam scheduled for June 20th, 2026.</p>
-                          <div class="button-row" style="margin-top: 10px;">
-                            <button class="button primary" type="button">View schedule</button>
+                          <div class="course-card">
+                            <h4>Why it feels simpler</h4>
+                            <p class="micro-note">Students land on today's material first, search by concept instead of folder name, and can see what is already accessible offline.</p>
                           </div>
                         </div>
                       </div>
@@ -1401,24 +1711,24 @@
               </div>
               <div class="icon-grid two fade-item" style="--delay: 140ms;">
                 <div class="icon-card">
-                  <div class="icon-mark">○</div>
-                  <h3>Progress</h3>
-                  <p>Topic completion stays visible.</p>
+                  <div class="icon-mark">↑</div>
+                  <h3>Pinned newest item</h3>
+                  <p>Today’s work stays on top</p>
                 </div>
                 <div class="icon-card">
-                  <div class="icon-mark">▣</div>
-                  <h3>Content</h3>
-                  <p>Materials are grouped clearly.</p>
+                  <div class="icon-mark">⌕</div>
+                  <h3>Search first</h3>
+                  <p>Find concepts, not folders</p>
                 </div>
                 <div class="icon-card">
-                  <div class="icon-mark">◷</div>
-                  <h3>Assessments</h3>
-                  <p>Dates stay close to the module.</p>
+                  <div class="icon-mark">⇢</div>
+                  <h3>Breadcrumb path</h3>
+                  <p>Less cognitive overload</p>
                 </div>
                 <div class="icon-card">
-                  <div class="icon-mark">⇄</div>
-                  <h3>Consistency</h3>
-                  <p>Same layout as the dashboard.</p>
+                  <div class="icon-mark">◍</div>
+                  <h3>Offline visible</h3>
+                  <p>Study anywhere</p>
                 </div>
               </div>
             </div>
