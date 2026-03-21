@@ -210,44 +210,44 @@
     }
 
     .cover-layout {
-      grid-template-columns: minmax(320px, 0.56fr) minmax(0, 1.44fr);
+      grid-template-columns: minmax(420px, 0.64fr) minmax(0, 1.36fr);
       align-items: stretch;
-      gap: 22px;
+      gap: 28px;
     }
 
     .title-block {
       display: grid;
       align-content: center;
-      gap: 24px;
-      padding-right: 18px;
+      gap: 18px;
+      padding-right: 8px;
     }
 
     .title-block h1 {
-      font-size: 4.6rem;
+      font-size: 4.05rem;
       line-height: 0.9;
       font-weight: 600;
       letter-spacing: -0.08em;
-      max-width: 5.5ch;
+      max-width: 6.8ch;
     }
 
     .title-block p {
-      max-width: 26rem;
-      font-size: 1.22rem;
-      line-height: 1.38;
+      max-width: 28rem;
+      font-size: 1.08rem;
+      line-height: 1.42;
       color: var(--muted);
     }
 
     .cover-points {
       display: grid;
-      gap: 12px;
-      max-width: 26rem;
+      gap: 10px;
+      max-width: 28rem;
     }
 
     .cover-point {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 11px 12px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: rgba(255, 253, 249, 0.72);
@@ -260,7 +260,7 @@
 
     .cover-point strong {
       display: block;
-      font-size: 1.08rem;
+      font-size: 1rem;
       line-height: 1.1;
       font-weight: 600;
     }
@@ -268,7 +268,7 @@
     .cover-point span {
       display: block;
       margin-top: 3px;
-      font-size: 0.98rem;
+      font-size: 0.9rem;
       line-height: 1.2;
       color: var(--muted);
     }
@@ -664,6 +664,19 @@
     .intro-window .content-grid {
       grid-template-columns: minmax(0, 1fr) 180px;
       gap: 12px;
+    }
+
+    .intro-window .screen-grid-2 {
+      gap: 10px;
+    }
+
+    .intro-window .screen-card {
+      padding: 11px 12px;
+    }
+
+    .intro-window .feature-list li {
+      padding: 8px 10px;
+      font-size: 0.9rem;
     }
 
     .intro-window .content-main,
@@ -2388,29 +2401,15 @@
                           <div class="pill">Focus mode</div>
                         </div>
                       </div>
-                      <div class="split-panel">
-                        <div class="timeline-card">
-                          <h4>Today</h4>
-                          <ul class="timeline-list">
-                            <li class="timeline-item"><div><strong>Scala worksheet</strong><span>Functional Programming</span></div><div class="time-pill">16:00</div></li>
-                            <li class="timeline-item"><div><strong>UX critique</strong><span>Design Studio</span></div><div class="time-pill">17:30</div></li>
-                            <li class="timeline-item"><div><strong>DB quiz prep</strong><span>Data Systems</span></div><div class="time-pill">Tomorrow</div></li>
-                          </ul>
-                        </div>
-                        <div class="calendar-card">
-                          <h4 style="margin:0; font-size:1.02rem;">Quick status</h4>
-                          <ul class="mini-list" style="margin-top: 10px;">
-                            <li><strong>Due</strong><span>4 items</span></li>
-                            <li><strong>Done</strong><span>78%</span></li>
-                            <li><strong>Saved</strong><span>2.4h</span></li>
-                          </ul>
-                        </div>
+                      <div class="screen-grid-2">
+                        <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">▣</div><h4>Courses</h4></div><p>6 active</p></div>
+                        <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">◍</div><h4>Offline</h4></div><p>12 files ready</p></div>
                       </div>
-                      <div class="screen-grid-3">
-                        <div class="screen-card"><h4>Courses</h4><p>6 active</p></div>
-                        <div class="screen-card"><h4>Offline</h4><p>12 files ready</p></div>
-                        <div class="screen-card"><h4>Messages</h4><p>3 unread</p></div>
-                      </div>
+                      <ul class="feature-list">
+                        <li><span>Today</span><span class="subtle-badge">3 tasks</span></li>
+                        <li><span>Progress</span><span class="subtle-badge">78%</span></li>
+                        <li><span>Messages</span><span class="subtle-badge">3 unread</span></li>
+                      </ul>
                     </div>
                   </div>
                 </div>
