@@ -16,6 +16,13 @@
       --line-strong: #b8aea1;
       --accent: #7a4e2f;
       --accent-2: #5d3921;
+      --accent-soft: #efe3d6;
+      --accent-3: #2f7a73;
+      --accent-3-soft: #d9efec;
+      --accent-4: #9d5b6d;
+      --accent-4-soft: #f2dde2;
+      --accent-5: #6b7844;
+      --accent-5-soft: #e6ebd5;
       --success: #dde9d9;
       --warning: #f0e5c7;
       --danger: #ead7d4;
@@ -150,7 +157,7 @@
 
     .slide-header h1,
     .slide-header h2 {
-      font-size: 2rem;
+      font-size: 2.45rem;
       line-height: 1.05;
       font-weight: 600;
       letter-spacing: -0.04em;
@@ -159,15 +166,15 @@
     .slide-header p {
       margin-top: 8px;
       max-width: 760px;
-      font-size: 1rem;
-      line-height: 1.45;
+      font-size: 1.18rem;
+      line-height: 1.35;
       color: var(--muted);
     }
 
     .meta {
       min-width: 160px;
       text-align: right;
-      font-size: 0.95rem;
+      font-size: 1.08rem;
       color: var(--muted);
       line-height: 1.4;
     }
@@ -203,29 +210,66 @@
     }
 
     .cover-layout {
-      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      grid-template-columns: minmax(320px, 0.56fr) minmax(0, 1.44fr);
       align-items: stretch;
-      gap: 18px;
+      gap: 22px;
     }
 
     .title-block {
       display: grid;
-      align-content: space-between;
-      padding-right: 12px;
+      align-content: center;
+      gap: 24px;
+      padding-right: 18px;
     }
 
     .title-block h1 {
-      font-size: 4rem;
-      line-height: 0.93;
+      font-size: 4.6rem;
+      line-height: 0.9;
       font-weight: 600;
       letter-spacing: -0.08em;
-      max-width: 7ch;
+      max-width: 5.5ch;
     }
 
     .title-block p {
-      max-width: 34rem;
+      max-width: 26rem;
+      font-size: 1.22rem;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+
+    .cover-points {
+      display: grid;
+      gap: 12px;
+      max-width: 26rem;
+    }
+
+    .cover-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 253, 249, 0.72);
+      box-shadow: var(--shadow);
+    }
+
+    .cover-point .icon-mark {
+      flex: 0 0 auto;
+    }
+
+    .cover-point strong {
+      display: block;
       font-size: 1.08rem;
-      line-height: 1.55;
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .cover-point span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.98rem;
+      line-height: 1.2;
       color: var(--muted);
     }
 
@@ -331,27 +375,46 @@
     }
 
     .icon-mark {
-      width: 34px;
-      height: 34px;
+      width: 46px;
+      height: 46px;
       display: grid;
       place-items: center;
       border: 1px solid var(--line-strong);
       border-radius: 8px;
       background: #f3ede5;
       color: var(--accent-2);
-      font-size: 1rem;
+      font-size: 1.25rem;
       font-weight: 600;
+    }
+
+    .micro-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-head h4,
+    .card-head strong {
+      margin: 0;
     }
 
     .icon-card h3 {
       margin: 12px 0 6px;
-      font-size: 1rem;
+      font-size: 1.16rem;
       font-weight: 600;
     }
 
     .icon-card p {
-      font-size: 0.88rem;
-      line-height: 1.35;
+      font-size: 1rem;
+      line-height: 1.3;
       color: var(--muted);
     }
 
@@ -394,7 +457,7 @@
       padding: 0 16px;
       background: #eee8df;
       border-bottom: 1px solid var(--line);
-      font-size: 0.92rem;
+      font-size: 1.02rem;
       color: var(--muted);
     }
 
@@ -429,7 +492,7 @@
     }
 
     .sidebar .logo {
-      font-size: 1.9rem;
+      font-size: 2.2rem;
       font-weight: 700;
       letter-spacing: -0.04em;
     }
@@ -440,16 +503,33 @@
     }
 
     .nav-item {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 0.96rem;
+      font-size: 1.08rem;
       color: inherit;
       background: transparent;
     }
 
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 253, 249, 0.2);
+      border-radius: 7px;
+      font-size: 0.76rem;
+      line-height: 1;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
     .nav-item.active {
       background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.15);
     }
 
     .app-main {
@@ -480,7 +560,7 @@
       color: var(--muted);
       display: flex;
       align-items: center;
-      font-size: 0.94rem;
+      font-size: 1.08rem;
       position: relative;
       overflow: hidden;
     }
@@ -497,7 +577,7 @@
     }
 
     .user-label {
-      font-size: 0.94rem;
+      font-size: 1rem;
       color: var(--muted);
     }
 
@@ -509,15 +589,15 @@
     }
 
     .screen-title h3 {
-      font-size: 1.75rem;
+      font-size: 2rem;
       font-weight: 600;
       letter-spacing: -0.05em;
     }
 
     .screen-title p {
       margin-top: 6px;
-      font-size: 0.96rem;
-      line-height: 1.45;
+      font-size: 1.08rem;
+      line-height: 1.35;
       color: var(--muted);
     }
 
@@ -550,7 +630,7 @@
 
     .intro-window .nav-item {
       padding: 9px 10px;
-      font-size: 0.9rem;
+      font-size: 1rem;
     }
 
     .intro-window .toolbar {
@@ -561,11 +641,11 @@
       width: 100%;
       max-width: 320px;
       height: 34px;
-      font-size: 0.9rem;
+      font-size: 1rem;
     }
 
     .intro-window .user-label {
-      font-size: 0.86rem;
+      font-size: 0.96rem;
     }
 
     .intro-window .screen {
@@ -574,11 +654,11 @@
     }
 
     .intro-window .screen-title h3 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
     }
 
     .intro-window .screen-title p {
-      font-size: 0.88rem;
+      font-size: 1rem;
     }
 
     .intro-window .content-grid {
@@ -597,15 +677,15 @@
 
     .intro-window .simple-card h4 {
       margin-bottom: 8px;
-      font-size: 0.92rem;
+      font-size: 1.02rem;
     }
 
     .intro-window .simple-card p,
     .intro-window .resource-list li,
     .intro-window .activity-list li,
     .intro-window .calendar-list li {
-      font-size: 0.84rem;
-      line-height: 1.35;
+      font-size: 0.96rem;
+      line-height: 1.25;
     }
 
     .intro-window .resource-list li,
@@ -629,8 +709,9 @@
     }
 
     .simple-card {
-      background: var(--panel);
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf7f1 100%);
       border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
       border-radius: 10px;
       padding: 16px;
     }
@@ -805,7 +886,7 @@
     .timeline-card h4,
     .course-card h4 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.16rem;
       font-weight: 600;
     }
 
@@ -824,7 +905,7 @@
     .timeline-item strong,
     .sync-item strong {
       display: block;
-      font-size: 0.96rem;
+      font-size: 1.08rem;
       font-weight: 600;
     }
 
@@ -837,8 +918,8 @@
     .toggle-copy,
     .micro-note {
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.4;
+      font-size: 1rem;
+      line-height: 1.3;
     }
 
     .chip-row {
@@ -855,7 +936,7 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       background: #fbf7f1;
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       color: var(--ink);
     }
 
@@ -876,7 +957,7 @@
     }
 
     .metric-value {
-      font-size: 2rem;
+      font-size: 2.5rem;
       line-height: 1;
       font-weight: 600;
       letter-spacing: -0.05em;
@@ -914,7 +995,7 @@
       border-radius: 6px;
       border: 1px solid var(--line);
       background: #f5f2ed;
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
@@ -927,6 +1008,83 @@
       background: #f7f2ea;
       border: 1px dashed var(--line-strong);
       border-radius: 10px;
+    }
+
+    .settings-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr);
+      gap: 14px;
+      min-height: 0;
+      align-items: start;
+    }
+
+    .settings-stack {
+      display: grid;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .setting-card {
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .setting-card h4 {
+      margin: 0 0 12px;
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .setting-leading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .setting-copy {
+      min-width: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .setting-copy strong {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .setting-copy span {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.35;
+    }
+
+    .setting-badge {
+      flex: 0 0 auto;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f5f2ed;
+      color: var(--muted);
+      font-size: 0.88rem;
+      white-space: nowrap;
     }
 
     .toggle {
@@ -980,7 +1138,7 @@
       display: grid;
       gap: 10px;
       padding: 14px;
-      background: linear-gradient(180deg, #fffdf9 0%, #f6efe7 100%);
+      background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 10px;
       position: relative;
@@ -1006,7 +1164,7 @@
       border-radius: 999px;
       border: 1px solid #bfd0bb;
       background: #ecf4ea;
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       color: #43623a;
     }
 
@@ -1023,14 +1181,14 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       background: #fffdf9;
-      font-size: 0.88rem;
-      line-height: 1.4;
+      font-size: 1rem;
+      line-height: 1.3;
     }
 
     .result-list strong {
       display: block;
       margin-bottom: 2px;
-      font-size: 0.94rem;
+      font-size: 1.08rem;
     }
 
     .sync-badge.ready {
@@ -1058,6 +1216,179 @@
       gap: 16px;
       min-height: 0;
       align-items: start;
+    }
+
+    .problem-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) 320px;
+      gap: 16px;
+      min-height: 0;
+      align-items: start;
+    }
+
+    .messy-window {
+      background: #f7f1e9;
+    }
+
+    .messy-shell {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 0;
+      height: 100%;
+    }
+
+    .messy-sidebar {
+      background: #413830;
+      color: #f4ede4;
+      padding: 18px 14px;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      border-right: 1px solid #54483d;
+    }
+
+    .messy-sidebar .logo {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .messy-nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .messy-nav div {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.96rem;
+    }
+
+    .messy-main {
+      display: grid;
+      grid-template-rows: 54px 1fr;
+      min-height: 0;
+      background: #fcf9f5;
+    }
+
+    .messy-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f3ece4;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .messy-content {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .messy-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #d7c1bc;
+      background: #efe1de;
+      color: #74473d;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .messy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 12px;
+    }
+
+    .messy-panel {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+    }
+
+    .messy-panel h4 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+
+    .messy-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .messy-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) 90px;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.96rem;
+    }
+
+    .messy-row:last-child {
+      border-bottom: 0;
+    }
+
+    .messy-row strong {
+      font-weight: 600;
+    }
+
+    .problem-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .problem-pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #efe6d8;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--accent-2);
+    }
+
+    .issue-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .issue-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .issue-card .icon-mark {
+      flex: 0 0 auto;
+    }
+
+    .issue-card strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .issue-card span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.2;
     }
 
     .wide-showcase {
@@ -1089,7 +1420,7 @@
     .mini-stat strong {
       display: block;
       margin-top: 10px;
-      font-size: 1.35rem;
+      font-size: 1.7rem;
       line-height: 1;
       font-weight: 600;
       letter-spacing: -0.04em;
@@ -1099,8 +1430,8 @@
       display: block;
       margin-top: 6px;
       color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.35;
+      font-size: 1rem;
+      line-height: 1.25;
     }
 
     .screen-grid-2 {
@@ -1124,14 +1455,14 @@
 
     .screen-card h4 {
       margin: 0 0 8px;
-      font-size: 0.96rem;
+      font-size: 1.08rem;
       font-weight: 600;
     }
 
     .screen-card p {
       color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.35;
+      font-size: 1rem;
+      line-height: 1.25;
     }
 
     .pill-row {
@@ -1145,8 +1476,204 @@
       border-radius: 999px;
       border: 1px solid var(--line);
       background: #f8f3ec;
-      font-size: 0.8rem;
+      font-size: 0.94rem;
       color: var(--ink);
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f7f2eb;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .tab-icon {
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fcf8f2;
+      color: var(--accent-2);
+      font-size: 0.68rem;
+      line-height: 1;
+    }
+
+    .tab.active {
+      background: #efe6d8;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .course-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .course-tile {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+
+    .course-tile strong,
+    .mini-list strong,
+    .agenda-list strong {
+      display: block;
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .course-tile span,
+    .mini-list span,
+    .agenda-list span {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .mini-list,
+    .agenda-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .mini-list li,
+    .agenda-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-list li:last-child,
+    .agenda-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .calendar-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .calendar-grid span {
+      display: grid;
+      place-items: center;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fffdf9;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .calendar-grid span.active {
+      background: #efe3d2;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .calendar-grid span.event {
+      background: #f5ebdf;
+      color: var(--accent-2);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+      font-size: 0.98rem;
+    }
+
+    .subtle-badge {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f4efe8;
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .module-strip {
+      display: grid;
+      gap: 10px;
+    }
+
+    .module-row-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px 110px;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+      align-items: center;
+    }
+
+    .module-row-card strong {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .module-row-card span {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .result-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
     }
 
     .value-grid {
@@ -1189,7 +1716,7 @@
 
     .module-window .nav-item {
       padding: 9px 10px;
-      font-size: 0.9rem;
+      font-size: 1rem;
     }
 
     .module-window .toolbar {
@@ -1199,11 +1726,11 @@
     .module-window .search {
       width: 100%;
       max-width: 520px;
-      font-size: 0.88rem;
+      font-size: 1rem;
     }
 
     .module-window .user-label {
-      font-size: 0.82rem;
+      font-size: 0.94rem;
     }
 
     .module-window .screen {
@@ -1212,14 +1739,20 @@
     }
 
     .module-window .screen-title h3 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
     }
 
     .module-window .screen-title p {
-      font-size: 0.84rem;
+      font-size: 0.96rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .settings-window .screen-title p {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
     }
 
     .module-window .module-grid {
@@ -1230,20 +1763,26 @@
       padding: 12px;
     }
 
+    .module-window .simple-card,
+    .closing-box {
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf7f1 100%);
+      border-top: 3px solid var(--accent);
+    }
+
     .module-window .simple-card h4 {
-      font-size: 0.92rem;
+      font-size: 1.02rem;
       margin-bottom: 8px;
     }
 
     .module-window .simple-card p,
     .module-window .muted {
-      font-size: 0.84rem;
-      line-height: 1.35;
+      font-size: 0.96rem;
+      line-height: 1.25;
     }
 
     .module-window .button {
       padding: 8px 12px;
-      font-size: 0.84rem;
+      font-size: 0.96rem;
     }
 
     .roadmap {
@@ -1335,7 +1874,7 @@
 
     .button.primary:hover {
       background: #4f311d;
-      border-color: #4f311d;
+      border-color: var(--accent);
     }
 
     .controls {
@@ -1612,10 +2151,10 @@
 
     @keyframes toggle-breathe {
       0%, 100% {
-        background: #d9cdbf;
+        background: linear-gradient(90deg, var(--accent-soft), #d9cdbf);
       }
       50% {
-        background: #cebca9;
+        background: linear-gradient(90deg, var(--accent-soft), #cebca9);
       }
     }
 
@@ -1791,15 +2330,23 @@
             </header>
             <div class="slide-body cover-layout">
               <div class="title-block fade-item" style="--delay: 70ms;">
-                <div class="stack" style="gap: 18px;">
-                  <h1>Student flow, cleaned up.</h1>
-                  <p>Less menu hunting. More getting work done.</p>
+                <div class="stack" style="gap: 16px;">
+                  <h1>See what matters next.</h1>
+                  <p>A learning dashboard built for speed, focus, and less click-heavy course navigation.</p>
                 </div>
-                <div class="icon-grid two">
-                  <div class="icon-card"><div class="icon-mark">◷</div><h3>Next up</h3><p>One click</p></div>
-                  <div class="icon-card"><div class="icon-mark">≣</div><h3>All deadlines</h3><p>One feed</p></div>
-                  <div class="icon-card"><div class="icon-mark">⌕</div><h3>Course search</h3><p>Fast find</p></div>
-                  <div class="icon-card"><div class="icon-mark">◍</div><h3>Offline</h3><p>Ready anywhere</p></div>
+                <div class="cover-points">
+                  <div class="cover-point">
+                    <div class="icon-mark">◷</div>
+                    <div><strong>One next action</strong><span>Join, open, submit</span></div>
+                  </div>
+                  <div class="cover-point">
+                    <div class="icon-mark">≣</div>
+                    <div><strong>One deadline feed</strong><span>All subjects together</span></div>
+                  </div>
+                  <div class="cover-point">
+                    <div class="icon-mark">⌕</div>
+                    <div><strong>One clear course view</strong><span>Search, sync, latest first</span></div>
+                  </div>
                 </div>
               </div>
               <div class="app-window intro-window fade-item" style="--delay: 140ms;">
@@ -1811,30 +2358,58 @@
                   <aside class="sidebar">
                     <div class="logo">RealRean.</div>
                     <nav class="nav-list">
-                      <div class="nav-item active">Dashboard</div>
-                      <div class="nav-item">Courses</div>
-                      <div class="nav-item">Assignments</div>
-                      <div class="nav-item">Calendar</div>
-                      <div class="nav-item">Grades</div>
+                      <div class="nav-item active"><span class="nav-icon">⌂</span><span>Dashboard</span></div>
+                      <div class="nav-item"><span class="nav-icon">▣</span><span>Courses</span></div>
+                      <div class="nav-item"><span class="nav-icon">✓</span><span>Assignments</span></div>
+                      <div class="nav-item"><span class="nav-icon">☷</span><span>Calendar</span></div>
+                      <div class="nav-item"><span class="nav-icon">↕</span><span>Grades</span></div>
                     </nav>
                   </aside>
                   <div class="app-main">
                     <div class="toolbar">
-                      <div class="search">Search</div>
+                      <div class="search">Search modules, files, deadlines</div>
                       <div class="user-label">P. Jay</div>
                     </div>
                     <div class="screen">
+                      <div class="tab-row">
+                        <div class="tab active"><span class="tab-icon">◷</span><span>Overview</span></div>
+                        <div class="tab"><span class="tab-icon">☼</span><span>Today</span></div>
+                        <div class="tab"><span class="tab-icon">▣</span><span>Courses</span></div>
+                      </div>
                       <div class="hero-card">
-                        <div class="eyebrow">Now</div>
+                        <div class="card-head"><div class="icon-mark micro-mark">◷</div><div class="eyebrow">Next-Up</div></div>
                         <div class="hero-line">
-                          <div><strong>Algorithms live lecture</strong><span>12 min</span></div>
-                          <button class="button primary" type="button">Join</button>
+                          <div><strong>Algorithms live lecture</strong><span>Starts in 12 min · Room B204</span></div>
+                          <button class="button primary" type="button">Join now</button>
+                        </div>
+                        <div class="pill-row">
+                          <div class="pill">2 due today</div>
+                          <div class="pill">1 class live</div>
+                          <div class="pill">Focus mode</div>
+                        </div>
+                      </div>
+                      <div class="split-panel">
+                        <div class="timeline-card">
+                          <h4>Today</h4>
+                          <ul class="timeline-list">
+                            <li class="timeline-item"><div><strong>Scala worksheet</strong><span>Functional Programming</span></div><div class="time-pill">16:00</div></li>
+                            <li class="timeline-item"><div><strong>UX critique</strong><span>Design Studio</span></div><div class="time-pill">17:30</div></li>
+                            <li class="timeline-item"><div><strong>DB quiz prep</strong><span>Data Systems</span></div><div class="time-pill">Tomorrow</div></li>
+                          </ul>
+                        </div>
+                        <div class="calendar-card">
+                          <h4 style="margin:0; font-size:1.02rem;">Quick status</h4>
+                          <ul class="mini-list" style="margin-top: 10px;">
+                            <li><strong>Due</strong><span>4 items</span></li>
+                            <li><strong>Done</strong><span>78%</span></li>
+                            <li><strong>Saved</strong><span>2.4h</span></li>
+                          </ul>
                         </div>
                       </div>
                       <div class="screen-grid-3">
-                        <div class="screen-card"><h4>Due</h4><p>4 items</p></div>
-                        <div class="screen-card"><h4>Done</h4><p>78%</p></div>
-                        <div class="screen-card"><h4>Saved</h4><p>2.4h</p></div>
+                        <div class="screen-card"><h4>Courses</h4><p>6 active</p></div>
+                        <div class="screen-card"><h4>Offline</h4><p>12 files ready</p></div>
+                        <div class="screen-card"><h4>Messages</h4><p>3 unread</p></div>
                       </div>
                     </div>
                   </div>
@@ -1851,16 +2426,84 @@
               </div>
               <div class="meta">Slide 2 of 11<br />Problem</div>
             </header>
-            <div class="slide-body stack">
-              <div class="icon-grid three fade-item" style="--delay: 70ms;">
-                <div class="icon-card"><div class="icon-mark">≡</div><h3>Clutter</h3><p>Noise first</p></div>
-                <div class="icon-card"><div class="icon-mark">!</div><h3>Missed work</h3><p>Deadlines hide</p></div>
-                <div class="icon-card"><div class="icon-mark">⇄</div><h3>Too many clicks</h3><p>Jumping pages</p></div>
+            <div class="slide-body problem-layout">
+              <div class="app-window messy-window fade-item" style="--delay: 70ms;">
+                <div class="app-topbar">
+                  <div class="window-actions"><span></span><span></span><span></span></div>
+                  <div>Legacy learning portal</div>
+                </div>
+                <div class="messy-shell">
+                  <aside class="messy-sidebar">
+                    <div class="logo">Portal.</div>
+                    <div class="messy-nav">
+                      <div>Announcements</div>
+                      <div>Learning Materials</div>
+                      <div>Assignments</div>
+                      <div>Assessments</div>
+                      <div>Attendance</div>
+                      <div>Grades</div>
+                      <div>Library</div>
+                    </div>
+                  </aside>
+                  <div class="messy-main">
+                    <div class="messy-toolbar">
+                      <div>Home / Semester 2 / School of Computing / Module pages</div>
+                      <div>7 new alerts</div>
+                    </div>
+                    <div class="messy-content">
+                      <div class="messy-banner">Important: 4 announcements, 3 upcoming deadlines, 2 grade releases, 1 timetable change</div>
+                      <div class="problem-pills">
+                        <div class="problem-pill">News</div>
+                        <div class="problem-pill">Files</div>
+                        <div class="problem-pill">Forums</div>
+                        <div class="problem-pill">Links</div>
+                        <div class="problem-pill">PDFs</div>
+                        <div class="problem-pill">Forms</div>
+                      </div>
+                      <div class="messy-grid">
+                        <div class="messy-panel">
+                          <h4>Mixed activity feed</h4>
+                          <div class="messy-stack">
+                            <div class="messy-row"><strong>Announcement</strong><span>Guest lecture moved to Thursday afternoon</span><span>Unread</span></div>
+                            <div class="messy-row"><strong>Assignment</strong><span>Worksheet available in Week 7 folder</span><span>Open</span></div>
+                            <div class="messy-row"><strong>Grade</strong><span>Quiz 03 results posted in assessments</span><span>New</span></div>
+                            <div class="messy-row"><strong>Forum</strong><span>Lab clarification thread updated</span><span>14 posts</span></div>
+                          </div>
+                        </div>
+                        <div class="messy-panel">
+                          <h4>Side blocks</h4>
+                          <ul class="mini-list">
+                            <li><strong>Calendar</strong><span>Hidden in another tab</span></li>
+                            <li><strong>Deadlines</strong><span>Split by module</span></li>
+                            <li><strong>Search</strong><span>File names only</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="icon-grid three fade-item" style="--delay: 140ms;">
-                <div class="icon-card"><div class="icon-mark">⌕</div><h3>Weak search</h3><p>Folders over topics</p></div>
-                <div class="icon-card"><div class="icon-mark">◐</div><h3>Slow loading</h3><p>Bad on low data</p></div>
-                <div class="icon-card"><div class="icon-mark">?</div><h3>Lost context</h3><p>Hard to orient</p></div>
+              <div class="issue-list fade-item" style="--delay: 140ms;">
+                <div class="issue-card">
+                  <div class="icon-mark">≡</div>
+                  <div><strong>Clutter first</strong><span>Priority gets buried</span></div>
+                </div>
+                <div class="issue-card">
+                  <div class="icon-mark">!</div>
+                  <div><strong>Missed work</strong><span>Deadlines live in separate places</span></div>
+                </div>
+                <div class="issue-card">
+                  <div class="icon-mark">⇄</div>
+                  <div><strong>Too many clicks</strong><span>Module to module to file</span></div>
+                </div>
+                <div class="issue-card">
+                  <div class="icon-mark">⌕</div>
+                  <div><strong>Weak search</strong><span>Folders, not concepts</span></div>
+                </div>
+                <div class="issue-card">
+                  <div class="icon-mark">◐</div>
+                  <div><strong>Slow on mobile</strong><span>Heavy pages, bad data use</span></div>
+                </div>
               </div>
             </div>
           </section>
@@ -1883,12 +2526,12 @@
                   <aside class="sidebar">
                     <div class="logo">RealRean.</div>
                     <nav class="nav-list">
-                      <div class="nav-item active">Dashboard</div>
-                      <div class="nav-item">Courses</div>
-                      <div class="nav-item">Assignments</div>
-                      <div class="nav-item">Exams</div>
-                      <div class="nav-item">Grades</div>
-                      <div class="nav-item">Settings</div>
+                      <div class="nav-item active"><span class="nav-icon">⌂</span><span>Dashboard</span></div>
+                      <div class="nav-item"><span class="nav-icon">▣</span><span>Courses</span></div>
+                      <div class="nav-item"><span class="nav-icon">✓</span><span>Assignments</span></div>
+                      <div class="nav-item"><span class="nav-icon">◷</span><span>Exams</span></div>
+                      <div class="nav-item"><span class="nav-icon">↕</span><span>Grades</span></div>
+                      <div class="nav-item"><span class="nav-icon">⚙</span><span>Settings</span></div>
                     </nav>
                   </aside>
                   <div class="app-main">
@@ -1901,10 +2544,16 @@
                         <h3>P's Command Center</h3>
                         <p>Next action. One feed. Clear status.</p>
                       </div>
+                      <div class="tab-row">
+                        <div class="tab active"><span class="tab-icon">◷</span><span>Overview</span></div>
+                        <div class="tab"><span class="tab-icon">☼</span><span>Today</span></div>
+                        <div class="tab"><span class="tab-icon">▣</span><span>Courses</span></div>
+                        <div class="tab"><span class="tab-icon">✉</span><span>Messages</span></div>
+                      </div>
                       <div class="hero-grid">
                         <div class="content-main">
                           <div class="hero-card">
-                            <div class="eyebrow">Next-Up</div>
+                            <div class="card-head"><div class="icon-mark micro-mark">◷</div><div class="eyebrow">Next-Up</div></div>
                             <div class="hero-line">
                               <div><strong>Algorithms lecture</strong><span>Starts in 12 min</span></div>
                               <button class="button primary" type="button">Join</button>
@@ -1915,8 +2564,13 @@
                               <div class="pill">0 missed</div>
                             </div>
                           </div>
+                          <div class="course-tile-grid">
+                            <div class="course-tile"><div class="card-head"><div class="icon-mark micro-mark">▣</div><strong>Functional Programming</strong></div><span>Lab pack posted</span></div>
+                            <div class="course-tile"><div class="card-head"><div class="icon-mark micro-mark">✎</div><strong>Design Studio</strong></div><span>Critique at 10:30</span></div>
+                            <div class="course-tile"><div class="card-head"><div class="icon-mark micro-mark">⌁</div><strong>Data Systems</strong></div><span>Quiz opens tomorrow</span></div>
+                          </div>
                           <div class="timeline-card">
-                            <h4>Unified Deadline Feed</h4>
+                            <div class="card-head"><div class="icon-mark micro-mark">≣</div><h4>Unified Deadline Feed</h4></div>
                             <ul class="timeline-list">
                               <li class="timeline-item"><div><strong>Scala worksheet</strong><span>Functional Programming</span></div><div class="time-pill">16:00</div></li>
                               <li class="timeline-item"><div><strong>UX critique</strong><span>Design Studio</span></div><div class="time-pill">Mon</div></li>
@@ -1925,9 +2579,24 @@
                           </div>
                         </div>
                         <div class="metric-stack">
-                          <div class="metric-card"><h4>Weekly Progress</h4><div class="metric-value">78%</div><div class="progress-track"><div class="progress-fill" style="width: 78%;"></div></div></div>
-                          <div class="metric-card"><h4>Time Saved</h4><div class="metric-value">2.4h</div><p>Less searching</p></div>
-                          <div class="metric-card"><h4>Lite Mode</h4><div class="toggle-row"><div class="toggle-copy"><strong style="display:block; color: var(--ink); font-size: 0.92rem;">On</strong>Low data</div><div class="toggle" aria-hidden="true"></div></div></div>
+                          <div class="metric-card">
+                            <div class="card-head"><div class="icon-mark micro-mark">↗</div><h4>Weekly Progress</h4></div>
+                            <div class="metric-value">78%</div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 78%;"></div></div>
+                          </div>
+                          <div class="metric-card">
+                            <div class="card-head"><div class="icon-mark micro-mark">◷</div><h4>Time Saved</h4></div>
+                            <div class="metric-value">2.4h</div>
+                            <p>Less searching</p>
+                          </div>
+                          <div class="metric-card">
+                            <div class="card-head"><div class="icon-mark micro-mark">☰</div><h4>Today</h4></div>
+                            <ul class="mini-list">
+                              <li><strong>Attendance</strong><span>2 classes scheduled</span></li>
+                              <li><strong>Messages</strong><span>3 unread</span></li>
+                              <li><strong>Sync</strong><span>12 files ready offline</span></li>
+                            </ul>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1954,27 +2623,65 @@
                 <div class="app-main">
                   <div class="toolbar">
                     <div class="search">Open next item</div>
-                    <div class="user-label">Live today</div>
+                    <div class="user-label">Live today · 3 active</div>
                   </div>
                   <div class="screen">
                     <div class="hero-card">
-                      <div class="eyebrow">Immediate</div>
+                      <div class="card-head"><div class="icon-mark micro-mark">◷</div><div class="eyebrow">Immediate</div></div>
                       <div class="hero-line">
                         <div><strong>Join live lecture</strong><span>Algorithms · Room B204</span></div>
                         <button class="button primary" type="button">Open</button>
                       </div>
+                      <div class="pill-row">
+                        <div class="pill">12 min until start</div>
+                        <div class="pill">Room B204</div>
+                        <div class="pill">Live audio ready</div>
+                      </div>
                     </div>
-                    <div class="screen-grid-2">
-                      <div class="screen-card"><h4>After this</h4><p>Scala lab</p></div>
-                      <div class="screen-card"><h4>Then</h4><p>UX critique</p></div>
+                    <div class="screen-grid-3">
+                      <div class="screen-card">
+                        <div class="card-head"><div class="icon-mark micro-mark">◷</div><h4>Now</h4></div>
+                        <p>Lecture open in 12 min</p>
+                      </div>
+                      <div class="screen-card">
+                        <div class="card-head"><div class="icon-mark micro-mark">↘</div><h4>Next</h4></div>
+                        <p>Scala lab waiting</p>
+                      </div>
+                      <div class="screen-card">
+                        <div class="card-head"><div class="icon-mark micro-mark">✓</div><h4>Later</h4></div>
+                        <p>UX critique after that</p>
+                      </div>
+                    </div>
+                    <div class="split-panel">
+                      <div class="timeline-card">
+                        <div class="card-head"><div class="icon-mark micro-mark">≣</div><h4>Live queue</h4></div>
+                        <ul class="timeline-list">
+                          <li class="timeline-item"><div><strong>Algorithms lecture</strong><span>Join now</span></div><div class="time-pill">12m</div></li>
+                          <li class="timeline-item"><div><strong>Scala lab</strong><span>Auto-open after lecture</span></div><div class="time-pill">Next</div></li>
+                          <li class="timeline-item"><div><strong>UX critique</strong><span>Queued in focus mode</span></div><div class="time-pill">Later</div></li>
+                        </ul>
+                      </div>
+                      <div class="calendar-card">
+                        <div class="card-head"><div class="icon-mark micro-mark">⚑</div><h4>Fast actions</h4></div>
+                        <ul class="feature-list">
+                          <li><span>Open lecture</span><span class="subtle-badge">1 tap</span></li>
+                          <li><span>Jump to lab</span><span class="subtle-badge">Ready</span></li>
+                          <li><span>Mark done</span><span class="subtle-badge">Saved</span></li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="mini-panel-grid fade-item" style="--delay: 140ms;">
-                <div class="icon-card"><div class="icon-mark">◷</div><h3>One click</h3><p>Join or open</p></div>
-                <div class="icon-card"><div class="icon-mark">↑</div><h3>Always top</h3><p>No scrolling</p></div>
-                <div class="icon-card"><div class="icon-mark">↘</div><h3>Fast handoff</h3><p>Next item ready</p></div>
+                <div class="metric-card">
+                  <div class="card-head"><div class="icon-mark micro-mark">◷</div><h4>One click</h4></div>
+                  <div class="metric-value">3</div>
+                  <p>live actions waiting</p>
+                </div>
+                <div class="icon-card"><div class="icon-mark">↑</div><h3>Always top</h3><p>No scrolling through old items.</p></div>
+                <div class="icon-card"><div class="icon-mark">↘</div><h3>Fast handoff</h3><p>Lecture to lab with no manual hunt.</p></div>
+                <div class="icon-card"><div class="icon-mark">◐</div><h3>Focus ready</h3><p>Lightweight mode keeps the next task clear.</p></div>
               </div>
             </div>
           </section>
@@ -1999,14 +2706,28 @@
                     <div class="user-label">Chronological</div>
                   </div>
                   <div class="screen">
-                    <div class="timeline-card">
-                      <h4>Upcoming</h4>
-                      <ul class="timeline-list">
-                        <li class="timeline-item"><div><strong>Scala worksheet</strong><span>Functional Programming</span></div><div class="time-pill">Today</div></li>
-                        <li class="timeline-item"><div><strong>Pitch deck</strong><span>Workshop</span></div><div class="time-pill">Fri</div></li>
-                        <li class="timeline-item"><div><strong>Lab report</strong><span>Networks</span></div><div class="time-pill">Mon</div></li>
-                        <li class="timeline-item"><div><strong>Quiz 04</strong><span>Data Systems</span></div><div class="time-pill">Wed</div></li>
-                      </ul>
+                    <div class="split-panel">
+                      <div class="timeline-card">
+                        <h4>Upcoming</h4>
+                        <ul class="timeline-list">
+                          <li class="timeline-item"><div><strong>Scala worksheet</strong><span>Functional Programming</span></div><div class="time-pill">Today</div></li>
+                          <li class="timeline-item"><div><strong>Pitch deck</strong><span>Workshop</span></div><div class="time-pill">Fri</div></li>
+                          <li class="timeline-item"><div><strong>Lab report</strong><span>Networks</span></div><div class="time-pill">Mon</div></li>
+                          <li class="timeline-item"><div><strong>Quiz 04</strong><span>Data Systems</span></div><div class="time-pill">Wed</div></li>
+                        </ul>
+                      </div>
+                      <div class="calendar-card">
+                        <h4 style="margin:0; font-size:0.94rem;">April</h4>
+                        <div class="calendar-grid">
+                          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="event">6</span><span>7</span>
+                          <span>8</span><span class="active">9</span><span>10</span><span>11</span><span class="event">12</span><span>13</span><span>14</span>
+                          <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="event">20</span><span>21</span>
+                        </div>
+                        <ul class="agenda-list" style="margin-top: 12px;">
+                          <li><strong>Today</strong><span>Scala worksheet</span></li>
+                          <li><strong>Friday</strong><span>Pitch deck</span></li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2019,54 +2740,103 @@
             </div>
           </section>
 
-          <section class="slide" data-title="Lite Mode">
+          <section class="slide" data-title="Settings">
             <header class="slide-header fade-item" style="--delay: 0ms;">
               <div>
-                <h2>Low-data mode</h2>
-                <p>Same priorities. Lighter load.</p>
+                <h2>Settings</h2>
+                <p>Lite mode, alerts, and display controls live here.</p>
               </div>
-              <div class="meta">Slide 6 of 11<br />Lite mode</div>
+              <div class="meta">Slide 6 of 11<br />Settings</div>
             </header>
             <div class="slide-body showcase-layout">
-              <div class="app-window intro-window fade-item" style="--delay: 70ms;">
+              <div class="app-window module-window settings-window fade-item" style="--delay: 70ms;">
                 <div class="app-topbar">
                   <div class="window-actions"><span></span><span></span><span></span></div>
-                  <div>Lite mode</div>
+                  <div>Settings</div>
                 </div>
                 <div class="app-shell">
                   <aside class="sidebar">
                     <div class="logo">RealRean.</div>
                     <nav class="nav-list">
-                      <div class="nav-item active">Dashboard</div>
-                      <div class="nav-item">Courses</div>
-                      <div class="nav-item">Assignments</div>
+                      <div class="nav-item"><span class="nav-icon">⌂</span><span>Dashboard</span></div>
+                      <div class="nav-item"><span class="nav-icon">▣</span><span>Courses</span></div>
+                      <div class="nav-item"><span class="nav-icon">✉</span><span>Messages</span></div>
+                      <div class="nav-item active"><span class="nav-icon">⚙</span><span>Settings</span></div>
                     </nav>
                   </aside>
                   <div class="app-main">
                     <div class="toolbar">
-                      <div class="search">Lite search</div>
-                      <div class="user-label">Low data on</div>
+                      <div class="search">Preference search</div>
+                      <div class="user-label">Device</div>
                     </div>
                     <div class="screen">
-                      <div class="screen-grid-2">
-                        <div class="screen-card"><h4>Next up</h4><p>Algorithms</p></div>
-                        <div class="screen-card"><h4>Due today</h4><p>2 items</p></div>
+                      <div class="screen-title">
+                        <h3>Personal preferences</h3>
+                        <p>Keep the interface light without losing the important stuff.</p>
                       </div>
-                      <div class="timeline-card">
-                        <h4>Compact feed</h4>
-                        <ul class="timeline-list">
-                          <li class="timeline-item"><div><strong>Scala worksheet</strong><span>16:00</span></div><div class="time-pill">Open</div></li>
-                          <li class="timeline-item"><div><strong>DB quiz</strong><span>Wed</span></div><div class="time-pill">Prep</div></li>
-                        </ul>
+                      <div class="settings-layout">
+                        <div class="settings-stack">
+                          <div class="setting-card">
+                            <h4>Display & data</h4>
+                            <div class="setting-row">
+                              <div class="setting-leading">
+                                <div class="icon-mark micro-mark">◐</div>
+                                <div class="setting-copy">
+                                  <strong>Lite mode</strong>
+                                  <span>Fewer visuals, less data, faster loads.</span>
+                                </div>
+                              </div>
+                              <div class="toggle" aria-hidden="true"></div>
+                            </div>
+                            <div class="setting-row">
+                              <div class="setting-leading">
+                                <div class="icon-mark micro-mark">↯</div>
+                                <div class="setting-copy">
+                                  <strong>Reduce media</strong>
+                                  <span>Prefer text over previews and autoplay.</span>
+                                </div>
+                              </div>
+                              <div class="setting-badge">Auto</div>
+                            </div>
+                            <div class="setting-row">
+                              <div class="setting-leading">
+                                <div class="icon-mark micro-mark">✉</div>
+                                <div class="setting-copy">
+                                  <strong>Priority alerts</strong>
+                                  <span>Only show deadlines, class changes, and sync failures.</span>
+                                </div>
+                              </div>
+                              <div class="setting-badge">On</div>
+                            </div>
+                          </div>
+                          <div class="screen-grid-2">
+                            <div class="screen-card">
+                              <div class="card-head"><div class="icon-mark micro-mark">▣</div><h4>Sync</h4></div>
+                              <p>Wi-Fi only caching for packs and recordings.</p>
+                            </div>
+                            <div class="screen-card">
+                              <div class="card-head"><div class="icon-mark micro-mark">⚑</div><h4>Focus</h4></div>
+                              <p>Trim extras during class or exams.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="course-card">
+                          <div class="card-head"><div class="icon-mark micro-mark">◷</div><h4>Current profile</h4></div>
+                          <ul class="mini-list">
+                            <li><strong>Data</strong><span>Low</span></li>
+                            <li><strong>Motion</strong><span>Reduced</span></li>
+                            <li><strong>Alerts</strong><span>Important only</span></li>
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="mini-panel-grid fade-item" style="--delay: 140ms;">
-                <div class="icon-card"><div class="icon-mark">◐</div><h3>Fewer visuals</h3><p>Less weight</p></div>
-                <div class="icon-card"><div class="icon-mark">↗</div><h3>Same hierarchy</h3><p>Nothing lost</p></div>
-                <div class="icon-card"><div class="icon-mark">⚑</div><h3>Visible toggle</h3><p>Easy switch</p></div>
+                <div class="icon-card"><div class="icon-mark">◐</div><h3>Lite mode lives here</h3><p>One toggle, not one slide.</p></div>
+                <div class="icon-card"><div class="icon-mark">✉</div><h3>Fewer interruptions</h3><p>Priority-only alerts.</p></div>
+                <div class="icon-card"><div class="icon-mark">⚑</div><h3>Cleaner device fit</h3><p>Quiet class-friendly defaults.</p></div>
               </div>
             </div>
           </section>
@@ -2089,10 +2859,10 @@
                   <aside class="sidebar">
                     <div class="logo">RealRean.</div>
                     <nav class="nav-list">
-                      <div class="nav-item">Dashboard</div>
-                      <div class="nav-item active">Course Materials</div>
-                      <div class="nav-item">Assignments</div>
-                      <div class="nav-item">Announcements</div>
+                      <div class="nav-item"><span class="nav-icon">⌂</span><span>Dashboard</span></div>
+                      <div class="nav-item active"><span class="nav-icon">▣</span><span>Course Materials</span></div>
+                      <div class="nav-item"><span class="nav-icon">✓</span><span>Assignments</span></div>
+                      <div class="nav-item"><span class="nav-icon">✉</span><span>Announcements</span></div>
                     </nav>
                   </aside>
                   <div class="app-main">
@@ -2105,10 +2875,16 @@
                         <h3>Functional Programming</h3>
                         <p class="crumbs"><strong>Dashboard</strong> / Computing / Scala / Week 7</p>
                       </div>
+                      <div class="tab-row">
+                        <div class="tab active"><span class="tab-icon">⌂</span><span>Home</span></div>
+                        <div class="tab"><span class="tab-icon">▣</span><span>Materials</span></div>
+                        <div class="tab"><span class="tab-icon">✓</span><span>Assignments</span></div>
+                        <div class="tab"><span class="tab-icon">✉</span><span>Discussion</span></div>
+                      </div>
                       <div class="course-layout">
                         <div class="course-hero">
                           <div class="latest-material">
-                            <div class="eyebrow">Pinned latest</div>
+                            <div class="card-head"><div class="icon-mark micro-mark">▣</div><div class="eyebrow">Pinned latest</div></div>
                             <div class="material-row">
                               <div><strong style="display:block; font-size: 0.96rem;">Week 7 Lab Pack</strong><span class="muted" style="font-size: 0.86rem;">PDF + video + starter repo</span></div>
                               <div class="offline-mark">Synced</div>
@@ -2118,6 +2894,23 @@
                               <button class="button" type="button">Recap</button>
                             </div>
                           </div>
+                          <div class="module-strip">
+                            <div class="module-row-card">
+                              <div><strong>Week 7 Lab</strong><span>Recursive thinking</span></div>
+                              <div class="subtle-badge">12 files</div>
+                              <div class="subtle-badge">Synced</div>
+                            </div>
+                            <div class="module-row-card">
+                              <div><strong>Week 7 Lecture</strong><span>Tail recursion</span></div>
+                              <div class="subtle-badge">Video</div>
+                              <div class="subtle-badge">Open</div>
+                            </div>
+                            <div class="module-row-card">
+                              <div><strong>Practice Set</strong><span>Map and fold</span></div>
+                              <div class="subtle-badge">Quiz</div>
+                              <div class="subtle-badge">Due Tue</div>
+                            </div>
+                          </div>
                           <div class="screen-grid-3">
                             <div class="screen-card"><h4>Week</h4><p>7</p></div>
                             <div class="screen-card"><h4>Topic</h4><p>Recursion</p></div>
@@ -2125,9 +2918,28 @@
                           </div>
                         </div>
                         <div class="course-stack">
-                          <div class="course-card"><h4>Breadcrumbs</h4><p>Always visible</p></div>
-                          <div class="course-card"><h4>Offline</h4><p>Icons on each resource</p></div>
-                          <div class="course-card"><h4>Search</h4><p>Topic first</p></div>
+                          <div class="course-card">
+                            <div class="card-head"><div class="icon-mark micro-mark">⚑</div><h4>Teaching team</h4></div>
+                            <ul class="mini-list">
+                              <li><strong>Dr. Alvi</strong><span>Lead lecturer</span></li>
+                              <li><strong>Farah M.</strong><span>Lab tutor</span></li>
+                            </ul>
+                          </div>
+                          <div class="course-card">
+                            <div class="card-head"><div class="icon-mark micro-mark">◷</div><h4>Upcoming</h4></div>
+                            <ul class="mini-list">
+                              <li><strong>Lab check-in</strong><span>Tomorrow · 10:00</span></li>
+                              <li><strong>Worksheet due</strong><span>Tuesday · 16:00</span></li>
+                            </ul>
+                          </div>
+                          <div class="course-card">
+                            <div class="card-head"><div class="icon-mark micro-mark">☰</div><h4>Quick tools</h4></div>
+                            <ul class="feature-list">
+                              <li><span>Discussion board</span><span class="subtle-badge">12 new</span></li>
+                              <li><span>Lecture notes</span><span class="subtle-badge">Ready</span></li>
+                              <li><span>Office hours</span><span class="subtle-badge">Book</span></li>
+                            </ul>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2158,25 +2970,33 @@
                   </div>
                   <div class="screen">
                     <div class="latest-material">
-                      <div class="eyebrow">Top slot</div>
+                      <div class="card-head"><div class="icon-mark micro-mark">▣</div><div class="eyebrow">Top slot</div></div>
                       <div class="material-row">
-                        <div><strong style="display:block; font-size: 0.96rem;">Recursive Thinking in Scala</strong><span class="muted" style="font-size: 0.86rem;">Latest lecture and lab</span></div>
+                        <div><strong style="display:block; font-size: 0.96rem;">Recursive Thinking in Scala</strong><span class="muted" style="font-size: 0.86rem;">Lecture + lab</span></div>
                         <div class="offline-mark">Ready</div>
                       </div>
                     </div>
-                    <div class="screen-grid-2">
-                      <div class="screen-card"><h4>Slides</h4><p>New</p></div>
-                      <div class="screen-card"><h4>Recording</h4><p>12 min</p></div>
-                      <div class="screen-card"><h4>Starter code</h4><p>Open</p></div>
-                      <div class="screen-card"><h4>Lab brief</h4><p>Open</p></div>
+                    <div class="screen-grid-3">
+                      <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">▤</div><h4>Slides</h4></div><p>43 pages</p></div>
+                      <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">◷</div><h4>Recording</h4></div><p>12 min</p></div>
+                      <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">⌘</div><h4>Code</h4></div><p>Open repo</p></div>
+                      <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">✓</div><h4>Brief</h4></div><p>Checklist</p></div>
+                      <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">◍</div><h4>Offline</h4></div><p>Cached now</p></div>
+                      <div class="screen-card"><div class="card-head"><div class="icon-mark micro-mark">↗</div><h4>Open</h4></div><p>Jump in</p></div>
+                    </div>
+                    <div class="icon-strip three">
+                      <div class="icon-card"><div class="icon-mark">≣</div><h3>Examples</h3><p>3 items</p></div>
+                      <div class="icon-card"><div class="icon-mark">✎</div><h3>Notes</h3><p>Updated</p></div>
+                      <div class="icon-card"><div class="icon-mark">◉</div><h3>Quiz</h3><p>Start now</p></div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="mini-panel-grid fade-item" style="--delay: 140ms;">
-                <div class="icon-card"><div class="icon-mark">↑</div><h3>No scroll hunt</h3><p>Today first</p></div>
-                <div class="icon-card"><div class="icon-mark">▣</div><h3>Grouped pack</h3><p>All key files</p></div>
-                <div class="icon-card"><div class="icon-mark">◍</div><h3>Offline badge</h3><p>Instant status</p></div>
+                <div class="icon-card"><div class="icon-mark">↑</div><h3>Today first</h3><p>No scrolling</p></div>
+                <div class="icon-card"><div class="icon-mark">▣</div><h3>Grouped pack</h3><p>One stack</p></div>
+                <div class="icon-card"><div class="icon-mark">◍</div><h3>Offline</h3><p>Instant badge</p></div>
+                <div class="icon-card"><div class="icon-mark">⌕</div><h3>Fast open</h3><p>Direct jump</p></div>
               </div>
             </div>
           </section>
@@ -2204,15 +3024,15 @@
                     <div class="course-card">
                       <h4>Top results</h4>
                       <ul class="result-list">
-                        <li><strong>Recursion cheatsheet</strong>PDF</li>
-                        <li><strong>Week 7 recording</strong>08:42 jump</li>
-                        <li><strong>Starter repository</strong>Lab code</li>
+                        <li><strong>Recursion cheatsheet</strong>PDF<div class="result-meta"><span class="subtle-badge">Week 7</span><span class="subtle-badge">PDF</span><span class="subtle-badge">Synced</span></div></li>
+                        <li><strong>Week 7 recording</strong>08:42 jump<div class="result-meta"><span class="subtle-badge">Video</span><span class="subtle-badge">Timestamp</span></div></li>
+                        <li><strong>Starter repository</strong>Lab code<div class="result-meta"><span class="subtle-badge">Repo</span><span class="subtle-badge">Open</span></div></li>
                       </ul>
                     </div>
-                    <div class="pill-row">
-                      <div class="pill">PDF</div>
-                      <div class="pill">Video</div>
-                      <div class="pill">Repo</div>
+                    <div class="screen-grid-3">
+                      <div class="screen-card"><h4>PDF</h4><p>1 result</p></div>
+                      <div class="screen-card"><h4>Video</h4><p>1 result</p></div>
+                      <div class="screen-card"><h4>Code</h4><p>1 result</p></div>
                     </div>
                   </div>
                 </div>
@@ -2249,13 +3069,24 @@
                       <h3>Functional Programming</h3>
                       <p class="crumbs"><strong>Dashboard</strong> / Computing / Scala / Week 7 / Lab</p>
                     </div>
-                    <div class="course-card">
-                      <h4>Sync state</h4>
-                      <ul class="sync-list">
-                        <li class="sync-item"><div><strong>Lecture PDF</strong><span>Ready</span></div><div class="sync-badge ready">Ready</div></li>
-                        <li class="sync-item"><div><strong>Week 7 video</strong><span>Ready</span></div><div class="sync-badge ready">Ready</div></li>
-                        <li class="sync-item"><div><strong>Lab dataset</strong><span>Queued</span></div><div class="sync-badge pending">Queued</div></li>
-                      </ul>
+                    <div class="split-panel">
+                      <div class="course-card">
+                        <h4>Sync state</h4>
+                        <ul class="sync-list">
+                          <li class="sync-item"><div><strong>Lecture PDF</strong><span>Ready</span></div><div class="sync-badge ready">Ready</div></li>
+                          <li class="sync-item"><div><strong>Week 7 video</strong><span>Ready</span></div><div class="sync-badge ready">Ready</div></li>
+                          <li class="sync-item"><div><strong>Lab dataset</strong><span>Queued</span></div><div class="sync-badge pending">Queued</div></li>
+                          <li class="sync-item"><div><strong>Example solutions</strong><span>Ready</span></div><div class="sync-badge ready">Ready</div></li>
+                        </ul>
+                      </div>
+                      <div class="calendar-card">
+                        <h4 style="margin:0; font-size:0.94rem;">Offline pack</h4>
+                        <ul class="mini-list" style="margin-top: 10px;">
+                          <li><strong>12 files</strong><span>available now</span></li>
+                          <li><strong>184 MB</strong><span>cached on Wi-Fi</span></li>
+                          <li><strong>1 queued</strong><span>next sync</span></li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
