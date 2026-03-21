@@ -94,7 +94,10 @@
       grid-template-rows: auto 1fr;
       gap: 24px;
       padding: 42px 48px 52px;
-      background: var(--slide-bg);
+      background:
+        radial-gradient(circle at top left, rgba(122, 78, 47, 0.06), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(93, 57, 33, 0.05), transparent 30%),
+        var(--slide-bg);
       border: 1px solid #2b2622;
       opacity: 0;
       visibility: hidden;
@@ -210,24 +213,42 @@
     }
 
     .cover-layout {
-      grid-template-columns: minmax(420px, 0.64fr) minmax(0, 1.36fr);
-      align-items: stretch;
-      gap: 28px;
+      grid-template-columns: minmax(410px, 0.82fr) minmax(0, 1.18fr);
+      align-items: center;
+      gap: 36px;
     }
 
     .title-block {
       display: grid;
-      align-content: center;
-      gap: 18px;
-      padding-right: 8px;
+      align-content: start;
+      gap: 20px;
+      padding: 12px 8px 12px 0;
+      max-width: 650px;
+    }
+
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 11px;
+      border: 1px solid rgba(122, 78, 47, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.72);
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow);
     }
 
     .title-block h1 {
-      font-size: 4.05rem;
-      line-height: 0.9;
+      font-size: 3.85rem;
+      line-height: 0.92;
       font-weight: 600;
       letter-spacing: -0.08em;
-      max-width: 6.8ch;
+      max-width: 8.7ch;
     }
 
     .title-block p {
@@ -237,25 +258,57 @@
       color: var(--muted);
     }
 
-    .cover-points {
+    .cover-summary {
       display: grid;
-      gap: 10px;
-      max-width: 28rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 34rem;
     }
 
-    .cover-point {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
+    .cover-stat {
+      display: grid;
+      gap: 6px;
+      padding: 14px 15px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(255, 253, 249, 0.72);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(248, 241, 233, 0.96) 100%);
       box-shadow: var(--shadow);
     }
 
-    .cover-point .icon-mark {
-      flex: 0 0 auto;
+    .cover-stat.featured {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(244, 235, 223, 0.96) 0%, rgba(239, 227, 215, 0.92) 100%);
+      border-color: rgba(122, 78, 47, 0.18);
+    }
+
+    .cover-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.15;
+    }
+
+    .cover-stat strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .cover-stat.featured strong {
+      font-size: 1.08rem;
+    }
+
+    .cover-stat-value {
+      font-size: 2rem;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.08em;
+      color: var(--accent-2);
     }
 
     .cover-point strong {
@@ -637,6 +690,10 @@
       padding: 0 16px;
     }
 
+    .intro-window .app-main {
+      grid-template-rows: 48px 1fr;
+    }
+
     .intro-window .search {
       width: 100%;
       max-width: 320px;
@@ -670,6 +727,10 @@
       gap: 8px;
     }
 
+    .intro-window .screen-grid-3 {
+      gap: 8px;
+    }
+
     .intro-window .hero-card {
       gap: 10px;
       padding: 12px;
@@ -689,12 +750,37 @@
     }
 
     .intro-window .screen-card {
-      padding: 10px 11px;
+      padding: 8px 9px;
+    }
+
+    .intro-window .screen-card h4 {
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .intro-window .screen-card p {
+      font-size: 0.84rem;
+      line-height: 1.15;
+    }
+
+    .intro-window .tab-row {
+      gap: 6px;
+    }
+
+    .intro-window .tab {
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+
+    .intro-window .tab-icon {
+      width: 14px;
+      height: 14px;
+      font-size: 0.58rem;
     }
 
     .intro-window .feature-list li {
-      padding: 7px 9px;
-      font-size: 0.86rem;
+      padding: 6px 8px;
+      font-size: 0.8rem;
     }
 
     .intro-window .content-main,
@@ -2361,22 +2447,26 @@
             </header>
             <div class="slide-body cover-layout">
               <div class="title-block fade-item" style="--delay: 70ms;">
+                <div class="cover-eyebrow">Student dashboard</div>
                 <div class="stack" style="gap: 16px;">
                   <h1>See what matters next.</h1>
                   <p>A learning dashboard built for speed, focus, and less click-heavy course navigation.</p>
                 </div>
-                <div class="cover-points">
-                  <div class="cover-point">
-                    <div class="icon-mark">◷</div>
-                    <div><strong>One next action</strong><span>Join, open, submit</span></div>
+                <div class="cover-summary">
+                  <div class="cover-stat featured">
+                    <div>
+                      <span>One next action</span>
+                      <strong>Join, open, submit</strong>
+                    </div>
+                    <div class="cover-stat-value">01</div>
                   </div>
-                  <div class="cover-point">
-                    <div class="icon-mark">≣</div>
-                    <div><strong>One deadline feed</strong><span>All subjects together</span></div>
+                  <div class="cover-stat">
+                    <span>One deadline feed</span>
+                    <strong>All subjects together</strong>
                   </div>
-                  <div class="cover-point">
-                    <div class="icon-mark">⌕</div>
-                    <div><strong>One clear course view</strong><span>Search, sync, latest first</span></div>
+                  <div class="cover-stat">
+                    <span>One clear course view</span>
+                    <strong>Search, sync, latest first</strong>
                   </div>
                 </div>
               </div>
